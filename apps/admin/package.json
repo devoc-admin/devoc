@@ -7,13 +7,13 @@
     "build": "next build --turbopack",
     "ci": "biome ci",
     "create-admin": "bun run scripts/create-admin.ts",
-    "dev": "bun --bun next dev --turbopack -H 0.0.0.0 -p 3001",
+    "dev": "next dev --turbopack -H 0.0.0.0 -p 3001",
     "format": "biome check --write",
     "inngest": "npx inngest-cli@latest dev",
     "lint": "bun x ultracite check",
     "lint:fix": "bun x ultracite fix",
     "seed-rgaa": "bun run scripts/seed-rgaa.ts",
-    "start": "bun --bun next start -p 3001",
+    "start": "next start -p 3001",
     "typecheck": "tsc --noEmit"
   },
   "browserslist": [
