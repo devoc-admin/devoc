@@ -8,6 +8,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  // biome-ignore lint/suspicious/noDeprecatedImports: only the positional overload is deprecated; we use primaryKey({ columns })
   primaryKey,
   text,
   timestamp,

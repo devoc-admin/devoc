@@ -52,6 +52,11 @@
       "performance": {
         "noJsxPropsBind": "off" // Inline arrow functions in JSX props are our established style; React Compiler makes this micro-optimization obsolete
       },
+      "correctness": {
+        // Biome's resolver can't read @types/react (export = namespace) nor Next's ambient *.svg / *.module.css
+        // declarations, so it flags valid imports like `Suspense` or `./style.module.css`. tsc already covers this.
+        "noUnresolvedImports": "off"
+      },
       "style": {
         "useBlockStatements": "off", // No need to wrap every if statement in a block statement eg. if(!condition) return;
         "useConsistentTypeDefinitions": "off"
@@ -68,5 +73,10 @@
   "javascript": {
     "globals": ["chrome"]
   },
-  "extends": ["ultracite/biome/core", "ultracite/biome/next"]
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/next",
+    "ultracite/biome/drizzle",
+    "ultracite/biome/type-aware"
+  ]
 }
