@@ -64,15 +64,15 @@ export async function detectRssFeed({
 
     // 4. Check for podcast platform links (Apple Podcasts, Spotify, etc.)
     const podcastPatterns = [
-      /podcasts\.apple\.com/i,
-      /open\.spotify\.com\/show/i,
-      /anchor\.fm/i,
-      /podcast\.ausha\.co/i,
-      /podcasters\.spotify\.com/i,
-      /deezer\.com\/.*podcast/i,
-      /podcloud\.fr/i,
-      /acast\.com/i,
-      /audiomeans\.fr/i,
+      /podcasts\.apple\.com/iu,
+      /open\.spotify\.com\/show/iu,
+      /anchor\.fm/iu,
+      /podcast\.ausha\.co/iu,
+      /podcasters\.spotify\.com/iu,
+      /deezer\.com\/.*podcast/iu,
+      /podcloud\.fr/iu,
+      /acast\.com/iu,
+      /audiomeans\.fr/iu,
     ];
 
     const allLinks = document.querySelectorAll("a[href]");
@@ -93,11 +93,11 @@ export async function detectRssFeed({
 
     // 5. Search for feed links in anchors
     const feedPatterns = [
-      /\/feed\/?$/i,
-      /\/rss\/?$/i,
-      /\.xml$/i,
-      /\/atom\/?$/i,
-      /feed\.json$/i,
+      /\/feed\/?$/iu,
+      /\/rss\/?$/iu,
+      /\.xml$/iu,
+      /\/atom\/?$/iu,
+      /feed\.json$/iu,
     ];
 
     for (const link of allLinks) {
@@ -108,10 +108,10 @@ export async function detectRssFeed({
         if (pattern.test(href)) {
           // Determine feed type from URL
           let feedType: "rss" | "atom" | "json" | "podcast" = "rss";
-          if (/atom/i.test(href)) feedType = "atom";
-          if (/\.json$/i.test(href) || /feed\.json/i.test(href))
+          if (/atom/iu.test(href)) feedType = "atom";
+          if (/\.json$/iu.test(href) || /feed\.json/iu.test(href))
             feedType = "json";
-          if (/podcast/i.test(href)) feedType = "podcast";
+          if (/podcast/iu.test(href)) feedType = "podcast";
 
           // Make URL absolute
           try {
