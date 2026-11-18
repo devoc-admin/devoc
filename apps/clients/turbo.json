@@ -1,15 +1,10 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**"],
       "env": ["DATABASE_URL"]
-    },
-    "dev": {
-      "persistent": true,
-      "cache": false
     }
   }
 }
