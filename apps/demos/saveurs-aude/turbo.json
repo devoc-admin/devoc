@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turbo.build/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "extends": ["//"],
   "tasks": {
     "build": {
@@ -11,13 +11,10 @@
         "BLOB_READ_WRITE_TOKEN",
         "NEXT_PUBLIC_SITE_URL",
         "NEXT_PUBLIC_URL",
-        "VERCEL_BLOB_URL",
         "VERCEL_PROJECT_PRODUCTION_URL"
       ]
     },
     "dev": {
-      "persistent": true,
-      "cache": false,
       "env": ["RESEND_API_KEY", "CONTACT_EMAIL"]
     },
     "db:migration:check": {
@@ -30,12 +27,7 @@
     },
     "db:deploy": {
       "cache": false,
-      "env": [
-        "PAYLOAD_SECRET",
-        "DATABASE_URL",
-        "POSTGRES_URL",
-        "POSTGRES_PRISMA_URL"
-      ]
+      "env": ["PAYLOAD_SECRET", "DATABASE_URL"]
     },
     "gen:map": {
       "dependsOn": ["gen:types"],
