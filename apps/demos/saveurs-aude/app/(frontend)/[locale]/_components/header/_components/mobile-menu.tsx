@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -95,8 +95,6 @@ export function MobileMenu() {
 
 // ==============================================
 // ☰
-import { forwardRef } from "react";
-
 const MenuTrigger = forwardRef<
   HTMLButtonElement,
   { label: string; onOpen: () => void }
