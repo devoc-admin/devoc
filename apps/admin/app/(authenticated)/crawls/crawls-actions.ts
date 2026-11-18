@@ -362,7 +362,9 @@ export async function deleteAllCrawls(): Promise<ActionResult> {
     await deleteAllScreenshots();
 
     // 2️⃣ Delete all database records
+    // biome-ignore lint/suspicious/noDrizzleDeleteWithoutWhere: intentionally wipes every crawled page
     await db.delete(crawledPage).execute();
+    // biome-ignore lint/suspicious/noDrizzleDeleteWithoutWhere: intentionally wipes every crawl
     await db.delete(crawl).execute();
 
     return { success: true };

@@ -1,5 +1,5 @@
 import type { Page } from "playwright";
-import categories from "wapalyzer/categories.json";
+import categories from "wapalyzer/categories.json" with { type: "json" };
 
 // @ts-expect-error - wapalyzer has no types
 import Wappalyzer from "wapalyzer/wappalyzer.js";
