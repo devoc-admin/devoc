@@ -6,7 +6,7 @@
     "packages": [
       "apps/*",
       "apps/demos/*",
-      "packages/**"
+      "packages/*"
     ],
     "catalogs": {
       "react": {
@@ -28,8 +28,8 @@
         "clsx": "^2.1.1",
         "geist": "^1.9.2",
         "tailwind-merge": "^3.7.0",
-        "motion": "^14.11.1",
-        "lucide-react": "^1.71.0",
+        "motion": "^14.14.0",
+        "lucide-react": "^1.74.0",
         "@radix-ui/react-dialog": "^1.3.1",
         "@radix-ui/react-select": "^2.4.1",
         "@radix-ui/react-tooltip": "^1.4.1",
@@ -40,15 +40,15 @@
         "@types/bun": "1.4.4"
       },
       "testing": {
-        "playwright": "^1.65.0"
+        "playwright": "^1.65.1"
       },
       "email": {
         "@react-email/components": "^1.0.12",
-        "resend": "^6.18.1"
+        "resend": "^6.38.1"
       },
       "forms": {
         "@tanstack/react-form": "^1.33.5",
-        "nuqs": "^2.10.2",
+        "nuqs": "^2.10.3",
         "zod": "^4.4.3"
       },
       "crawler": {
@@ -62,7 +62,7 @@
       "db": {
         "drizzle-orm": "^0.45.4",
         "drizzle-kit": "^0.31.11",
-        "@neondatabase/serverless": "^1.2.0"
+        "@neondatabase/serverless": "^1.2.1"
       }
     }
   },
@@ -70,15 +70,15 @@
     "update": "bun update --recursive --latest --interactive"
   },
   "devDependencies": {
-    "@biomejs/biome": "~2.6.6",
+    "@biomejs/biome": "~2.6.8",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@types/node": "^26.6.6",
-    "knip": "^6.44.2",
+    "knip": "^6.45.1",
     "lefthook": "^2.2.2",
-    "turbo": "^2.11.10",
+    "turbo": "^2.11.12",
     "typescript": "^7.0.2",
-    "ultracite": "^8.1.1"
+    "ultracite": "^8.2.1"
   },
   "packageManager": "bun@1.3.14"
 }
