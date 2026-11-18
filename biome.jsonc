@@ -11,7 +11,7 @@
       }
     }
   },
-  // 💾 Biome uses Git to check which files are changed or staged
+  // 💾
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -21,23 +21,13 @@
   "files": {
     "ignoreUnknown": true,
     "includes": [
-      "!node_modules",
-      "!.next",
-      "!dist",
-      "!build",
-      // Remove preview apps
-      "!**/preview",
-      // 🧱 These components are pre-made components mostly copied/pasted from external registry so we don't want to apply to them linting rules
+      // 🧱 External components libraries
       "!**/components/ui",
       "!**/components/react-bits",
-      "!**/components/fancy",
-      "!**/components/aceternity",
-      "!**/components/kibo-ui",
       "!**/components/sera-ui",
       "!**/components/magicui",
       "!**/components/motion-core",
-      "!**/bilan",
-      // 🖼️ SVG asset files are not source code — don't lint them as JSX
+      // ✏️
       "!**/*.svg"
     ]
   },
@@ -59,12 +49,6 @@
       "style": {
         "useBlockStatements": "off", // No need to wrap every if statement in a block statement eg. if(!condition) return;
         "useConsistentTypeDefinitions": "off"
-      },
-      "suspicious": {
-        // 🩹 Biome 2.5.7's type inference ignores explicit generic type arguments, so `useRef<HTMLDivElement>(null)`
-        // is inferred as `RefObject<null>` and every `if (!ref.current) return;` guard is reported as redundant.
-        // `useRef<T | null>(null)` is flagged too, so there is no code-level workaround. Remove once fixed upstream.
-        "noUnnecessaryConditions": "off"
       }
     }
   },
