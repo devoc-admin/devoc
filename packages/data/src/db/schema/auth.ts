@@ -1,5 +1,3 @@
-/** biome-ignore-all assist/source/useSortedKeys: database schema */
-
 import { relations } from "drizzle-orm";
 import {
   boolean,

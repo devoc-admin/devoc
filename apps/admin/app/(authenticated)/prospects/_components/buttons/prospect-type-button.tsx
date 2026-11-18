@@ -2,7 +2,6 @@ import type { Prospect } from "@dev-oc/data/db/schema";
 import { cn } from "@/lib/utils";
 import { useProspectsContext } from "../../prospects-context";
 
-// biome-ignore assist/source/useSortedKeys: layout order
 export const PROSPECT_TYPES: Record<Exclude<Prospect["type"], null>, string> = {
   administration: "Administration",
   city: "Ville",
