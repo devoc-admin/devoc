@@ -1,11 +1,9 @@
 {
   "compilerOptions": {
-    "composite": false,
     "jsx": "react-jsx",
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
-    "strictNullChecks": true,
     "types": ["node"]
   },
   "include": ["**/*.ts", "**/*.tsx"],
