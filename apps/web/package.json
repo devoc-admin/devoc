@@ -6,12 +6,12 @@
   "scripts": {
     "build": "bun scripts/capture-screenshots.ts && next build --turbopack",
     "ci": "biome ci",
-    "dev": "bun --bun next dev --turbopack -H 0.0.0.0",
+    "dev": "next dev --turbopack -H 0.0.0.0",
     "format": "biome check --write",
     "lint": "bun x ultracite check",
     "lint:fix": "bun x ultracite fix",
     "screenshots": "bun scripts/capture-screenshots.ts",
-    "start": "bun --bun next start",
+    "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "browserslist": [
