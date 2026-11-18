@@ -30,53 +30,53 @@ export async function detectSocialLinks({
     }> = [
       {
         platform: "facebook",
-        patterns: [/facebook\.com/i, /fb\.com/i, /fb\.me/i],
+        patterns: [/facebook\.com/iu, /fb\.com/iu, /fb\.me/iu],
       },
       {
         platform: "twitter",
-        patterns: [/twitter\.com/i, /x\.com/i],
+        patterns: [/twitter\.com/iu, /x\.com/iu],
       },
       {
         platform: "linkedin",
-        patterns: [/linkedin\.com/i],
+        patterns: [/linkedin\.com/iu],
       },
       {
         platform: "instagram",
-        patterns: [/instagram\.com/i, /instagr\.am/i],
+        patterns: [/instagram\.com/iu, /instagr\.am/iu],
       },
       {
         platform: "youtube",
-        patterns: [/youtube\.com/i, /youtu\.be/i],
+        patterns: [/youtube\.com/iu, /youtu\.be/iu],
       },
       {
         platform: "tiktok",
-        patterns: [/tiktok\.com/i],
+        patterns: [/tiktok\.com/iu],
       },
       {
         platform: "github",
-        patterns: [/github\.com/i],
+        patterns: [/github\.com/iu],
       },
       {
         platform: "mastodon",
         patterns: [
           // Generic Mastodon patterns
-          /mastodon\./i,
-          /mstdn\./i,
+          /mastodon\./iu,
+          /mstdn\./iu,
           // French instances
-          /piaille\.fr/i,
-          /framapiaf\.org/i,
-          /mamot\.fr/i,
-          /pouet\.chapril\.org/i,
-          /mastouille\.fr/i,
-          /eldritch\.cafe/i,
-          /diaspodon\.fr/i,
-          /social\.music\.free\.fr/i,
-          /octodon\.social/i,
-          /toot\.aquilenet\.fr/i,
-          /social\.music\.free\.fr/i,
+          /piaille\.fr/iu,
+          /framapiaf\.org/iu,
+          /mamot\.fr/iu,
+          /pouet\.chapril\.org/iu,
+          /mastouille\.fr/iu,
+          /eldritch\.cafe/iu,
+          /diaspodon\.fr/iu,
+          /social\.music\.free\.fr/iu,
+          /octodon\.social/iu,
+          /toot\.aquilenet\.fr/iu,
+          /social\.music\.free\.fr/iu,
           // European instances popular with French users
-          /todon\.eu/i,
-          /chaos\.social/i,
+          /todon\.eu/iu,
+          /chaos\.social/iu,
         ],
       },
     ];
