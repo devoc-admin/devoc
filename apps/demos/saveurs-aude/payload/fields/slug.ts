@@ -13,7 +13,7 @@ export const slugField: Field = {
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/gu, "")
             .replace(/[^a-z0-9]+/gu, "-")
-            .replace(/(^-|-$)/gu, "");
+            .replace(/^-|-$/gu, "");
         }
         return value;
       },
