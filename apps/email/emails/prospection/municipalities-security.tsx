@@ -3,10 +3,10 @@ import {
   Column,
   Container,
   Head,
+  Heading,
   Html,
   Img,
   Link,
-  Heading,
   Preview,
   pixelBasedPreset,
   Row,
@@ -178,7 +178,7 @@ function DevOcPresentation() {
             <Spacer height={32} />
             <DevOcPortrait />
             <Spacer height={32} />
-            <VisitOurSiteButton/>
+            <VisitOurSiteButton />
           </td>
         </tr>
       </tbody>
@@ -188,43 +188,57 @@ function DevOcPresentation() {
 
 // 🆎
 function DevOcTitle() {
-   return  <Heading
-     as="h2"
-     className="font-display m-0 text-[78px] leading-[1.1]"
-     style={{ textShadow: "0 4px 4px rgba(0, 0, 0, 0.25)" }}
-   >
-     Dev'Oc
-   </Heading>
+  return (
+    <Heading
+      as="h2"
+      className="font-display m-0 text-[78px] leading-[1.1]"
+      style={{ textShadow: "0 4px 4px rgba(0, 0, 0, 0.25)" }}
+    >
+      Dev'Oc
+    </Heading>
+  );
 }
 
 // 🔤
 function DevOcSubtitle() {
-  return   <Text className="m-0 text-lg leading-6 text-white"
-    style={{ textShadow: "0 2px 2px rgba(0, 0, 0, 0.25)" }}>
-    Collectif d’ingénieurs, Dev’Oc mène des actions locales pour conseiller entreprises et collectivités sur leur stratégie numérique et leur permettre de faire face à leurs obligations en matière d’accessibilité et de protection des données.
-  </Text>
+  return (
+    <Text
+      className="m-0 text-lg leading-6 text-white"
+      style={{ textShadow: "0 2px 2px rgba(0, 0, 0, 0.25)" }}
+    >
+      Collectif d’ingénieurs, Dev’Oc mène des actions locales pour conseiller
+      entreprises et collectivités sur leur stratégie numérique et leur
+      permettre de faire face à leurs obligations en matière d’accessibilité et
+      de protection des données.
+    </Text>
+  );
 }
 
 // 🖼️
 function DevOcPortrait() {
-  return <Img src={`${assetsUrl}/dev-oc-portrait-v1.png`} className="max-w-full" alt="Photo de groupe de Dev'Oc" />;
+  return (
+    <Img
+      alt="Photo de groupe de Dev'Oc"
+      className="max-w-full"
+      src={`${assetsUrl}/dev-oc-portrait-v1.png`}
+    />
+  );
 }
 
 // 🆕🔗
 function VisitOurSiteButton() {
   return (
     <Link
-      className="bg-white font-display mx-auto block w-fit max-w-[75%] cursor-pointer rounded-full px-6 py-0.5"
+      className="font-display mx-auto block w-fit max-w-[75%] cursor-pointer rounded-full bg-white px-6 py-0.5"
       href="#"
       target="_blank"
     >
-      <Text className="mx-auto max-w-[35ch] text-center text-[#FF7711] text-2xl font-light leading-[110%]! text-wrap">
+      <Text className="mx-auto max-w-[35ch] text-center text-2xl leading-[110%]! font-light text-wrap text-[#FF7711]">
         Visiter notre site
       </Text>
     </Link>
   );
 }
-
 
 // ↕️ =============================================
 // Vertical space that also works in Outlook desktop (ignores margin on tables)
