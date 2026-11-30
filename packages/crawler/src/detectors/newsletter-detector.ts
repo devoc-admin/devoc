@@ -20,74 +20,74 @@ export async function detectNewsletter({
       {
         name: "Mailchimp",
         patterns: [
-          /mailchimp/i,
-          /list-manage\.com/i,
-          /mc\.us\d+\.list-manage/i,
-          /chimpstatic/i,
+          /mailchimp/iu,
+          /list-manage\.com/iu,
+          /mc\.us\d+\.list-manage/iu,
+          /chimpstatic/iu,
         ],
       },
       {
         name: "ConvertKit",
-        patterns: [/convertkit/i, /ck\.page/i, /convertkit\.com/i],
+        patterns: [/convertkit/iu, /ck\.page/iu, /convertkit\.com/iu],
       },
       {
         name: "Brevo",
-        patterns: [/sendinblue/i, /brevo/i, /sibforms/i, /sib-form/i],
+        patterns: [/sendinblue/iu, /brevo/iu, /sibforms/iu, /sib-form/iu],
       },
       {
         name: "Substack",
-        patterns: [/substack/i, /substackcdn/i],
+        patterns: [/substack/iu, /substackcdn/iu],
       },
       {
         name: "HubSpot",
-        patterns: [/hubspot/i, /hs-form/i, /hsforms/i],
+        patterns: [/hubspot/iu, /hs-form/iu, /hsforms/iu],
       },
       {
         name: "Mailjet",
-        patterns: [/mailjet/i, /mjml/i],
+        patterns: [/mailjet/iu, /mjml/iu],
       },
       {
         name: "ActiveCampaign",
-        patterns: [/activecampaign/i, /_form\.act-on/i],
+        patterns: [/activecampaign/iu, /_form\.act-on/iu],
       },
       // French providers
       {
         name: "Sarbacane",
-        patterns: [/sarbacane/i, /tipimail/i, /sbc\d+\.com/i],
+        patterns: [/sarbacane/iu, /tipimail/iu, /sbc\d+\.com/iu],
       },
       {
         name: "Mailify",
-        patterns: [/mailify/i, /mailifyapis/i],
+        patterns: [/mailify/iu, /mailifyapis/iu],
       },
       {
         name: "Digitaleo",
-        patterns: [/digitaleo/i],
+        patterns: [/digitaleo/iu],
       },
       {
         name: "Spot-hit",
-        patterns: [/spot-hit/i, /spothit/i],
+        patterns: [/spot-hit/iu, /spothit/iu],
       },
       {
         name: "Dolist",
-        patterns: [/dolist/i, /dolist\.net/i],
+        patterns: [/dolist/iu, /dolist\.net/iu],
       },
       {
         name: "Rapidmail",
-        patterns: [/rapidmail/i],
+        patterns: [/rapidmail/iu],
       },
       {
         name: "Message Business",
-        patterns: [/message-business/i, /messagebusiness/i],
+        patterns: [/message-business/iu, /messagebusiness/iu],
       },
       {
         name: "Getresponse",
-        patterns: [/getresponse/i, /gr-form/i],
+        patterns: [/getresponse/iu, /gr-form/iu],
       },
     ];
 
     // Newsletter keywords (French & English)
     const newsletterKeywords =
-      /newsletter|s'abonner|abonnement|inscription|subscribe|infolettre|bulletin|lettre\s+d'information|email\s+updates/i;
+      /newsletter|s'abonner|abonnement|inscription|subscribe|infolettre|bulletin|lettre\s+d'information|email\s+updates/iu;
 
     // 1. Check for known provider scripts/forms in page source
     const pageHtml = document.documentElement.outerHTML;

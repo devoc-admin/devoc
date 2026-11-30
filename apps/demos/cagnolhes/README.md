@@ -17,11 +17,11 @@ bun dev           # http://localhost:3000
 
 ## Scripts
 
-| Script | Description |
-|--------|-------------|
-| `bun dev` | Serveur Next.js (Turbopack, exposé `0.0.0.0`) |
-| `bun build` | Build production (Turbopack) |
-| `bun start` | Démarrage production |
-| `bun lint` | Lint via ultracite |
-| `bun run format` | Format Biome |
-| `bun run typecheck` | Vérification TypeScript |
+| Script              | Description                                   |
+| ------------------- | --------------------------------------------- |
+| `bun dev`           | Serveur Next.js (Turbopack, exposé `0.0.0.0`) |
+| `bun build`         | Build production (Turbopack)                  |
+| `bun start`         | Démarrage production                          |
+| `bun lint`          | Lint via ultracite                            |
+| `bun run format`    | Format Biome                                  |
+| `bun run typecheck` | Vérification TypeScript                       |

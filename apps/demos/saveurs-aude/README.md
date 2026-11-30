@@ -31,20 +31,20 @@ La base locale est un Postgres 15 (`payload` / `password`, base `saveurs_aude`, 
 
 ## Scripts
 
-| Script | Description |
-|--------|-------------|
-| `bun dev` | Reset `.next`/`.turbo` puis serveur Next.js |
-| `bun run build` | `next build`. Via Turbo, `gen:types` puis `gen:map` tournent avant |
-| `bun start` | Démarrage production |
-| `bun run gen:types` | Régénère `payload-types.ts` |
-| `bun run gen:map` | Régénère l'import map de l'admin (`app/(payload)/admin/importMap.js`) |
-| `bun run gen:check` | Vérifie que les fichiers générés commités sont à jour |
-| `bun run db:deploy` | Applique les migrations (`migrations/`) |
-| `bun run db:push` | Pousse le schéma sans migration (dev uniquement) |
-| `bun run db:migration:check` | Échoue si le schéma a changé sans nouvelle migration |
-| `bun run seed` | Seed Payload via `payload/seed.ts` |
-| `bun run payload` | CLI Payload |
-| `bun run lint` / `bun run format` / `bun run typecheck` | Qualité de code |
+| Script                                                  | Description                                                           |
+| ------------------------------------------------------- | --------------------------------------------------------------------- |
+| `bun dev`                                               | Reset `.next`/`.turbo` puis serveur Next.js                           |
+| `bun run build`                                         | `next build`. Via Turbo, `gen:types` puis `gen:map` tournent avant    |
+| `bun start`                                             | Démarrage production                                                  |
+| `bun run gen:types`                                     | Régénère `payload-types.ts`                                           |
+| `bun run gen:map`                                       | Régénère l'import map de l'admin (`app/(payload)/admin/importMap.js`) |
+| `bun run gen:check`                                     | Vérifie que les fichiers générés commités sont à jour                 |
+| `bun run db:deploy`                                     | Applique les migrations (`migrations/`)                               |
+| `bun run db:push`                                       | Pousse le schéma sans migration (dev uniquement)                      |
+| `bun run db:migration:check`                            | Échoue si le schéma a changé sans nouvelle migration                  |
+| `bun run seed`                                          | Seed Payload via `payload/seed.ts`                                    |
+| `bun run payload`                                       | CLI Payload                                                           |
+| `bun run lint` / `bun run format` / `bun run typecheck` | Qualité de code                                                       |
 
 > La CLI Payload tourne sous **Node**, pas sous le runtime Bun (`bun --bun`) : sous Bun, Lexical plante au chargement (`Cannot access 'DecoratorNode' before initialization`).
 
@@ -54,17 +54,17 @@ La base locale est un Postgres 15 (`payload` / `password`, base `saveurs_aude`, 
 
 À définir dans `apps/demos/saveurs-aude/.env.local` (modèle : `.env.example`) :
 
-| Variable | Rôle |
-|----------|------|
-| `DATABASE_URL` | Postgres |
-| `PAYLOAD_SECRET` | Clé de Payload (32 caractères min.) |
-| `BLOB_READ_WRITE_TOKEN` | Vercel Blob — sans lui, les médias restent en local |
-| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_URL` | URL publique. Sur Vercel, à défaut, le domaine de production du projet |
-| `SECRET_STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET` | Paiements Stripe |
-| `RESEND_API_KEY`, `RESEND_AUDIENCE_ID` | Emails et newsletter |
+| Variable                                         | Rôle                                                                   |
+| ------------------------------------------------ | ---------------------------------------------------------------------- |
+| `DATABASE_URL`                                   | Postgres                                                               |
+| `PAYLOAD_SECRET`                                 | Clé de Payload (32 caractères min.)                                    |
+| `BLOB_READ_WRITE_TOKEN`                          | Vercel Blob — sans lui, les médias restent en local                    |
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_URL`        | URL publique. Sur Vercel, à défaut, le domaine de production du projet |
+| `SECRET_STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET` | Paiements Stripe                                                       |
+| `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`           | Emails et newsletter                                                   |
 
 ## CI et déploiement
 
 - **GitHub Actions** (`ci.yml`, job `build-saveurs-aude`) : build sur un Postgres jetable, migrations appliquées, avec un `PAYLOAD_SECRET` factice. Aucun secret de production n'est utilisé.
-- **Vercel** (projet `devoc`, root directory `apps/demos/saveurs-aude`) : `vercel.json` lance `bun run db:deploy` avant le build, car les variables marquées *sensitive* ne peuvent pas être récupérées en local avec `vercel env pull`.
+- **Vercel** (projet `devoc`, root directory `apps/demos/saveurs-aude`) : `vercel.json` lance `bun run db:deploy` avant le build, car les variables marquées _sensitive_ ne peuvent pas être récupérées en local avec `vercel env pull`.
 - Les variables Vercel doivent exister pour **Production** et **Preview** (notamment `PAYLOAD_SECRET`). Preview et Production partagent le même `DATABASE_URL` : une preview applique donc ses migrations à la base de production.

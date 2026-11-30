@@ -1,5 +1,6 @@
 "use client";
-import { type CrawledPage, pageCategoryEnum } from "@dev-oc/data/db/schema";
+import type { CrawledPage } from "@dev-oc/data/db/schema";
+import { pageCategoryEnum } from "@dev-oc/data/db/schema";
 import {
   ChevronDownIcon,
   ExternalLinkIcon,

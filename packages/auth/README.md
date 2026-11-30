@@ -15,14 +15,18 @@ Toutes les apps utilisent la même base (`DATABASE_URL`), donc les mêmes compte
 
 ```ts
 // lib/auth/auth.ts
-export const auth = createAuth({ allowedHosts: ["localhost:3002", "mon-app.vercel.app"] });
+export const auth = createAuth({
+  allowedHosts: ["localhost:3002", "mon-app.vercel.app"],
+});
 
 // app/api/auth/[...all]/route.ts
 export const { GET, POST } = createAuthHandler(auth);
 
 // proxy.ts : le matcher doit rester littéral (analyse statique de Next)
 export const proxy = createAuthProxy({ loginPath: "/login", homePath: "/" });
-export const config = { matcher: ["/((?!api|_next/static|_next/image|icon.svg).*)"] };
+export const config = {
+  matcher: ["/((?!api|_next/static|_next/image|icon.svg).*)"],
+};
 ```
 
 Dans `next.config.ts`, ajouter `serverExternalPackages: ["pg"]`. Variables d'env : `DATABASE_URL`, `BETTER_AUTH_SECRET`.

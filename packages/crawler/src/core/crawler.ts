@@ -2,12 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isInternalUrl, normalizeUrl, toAbsoluteUrl } from "@dev-oc/utils/url";
 import { put } from "@vercel/blob";
-import {
-  type Browser,
-  type BrowserContext,
-  chromium,
-  type Page,
-} from "playwright";
+import type { Browser, BrowserContext, Page } from "playwright";
+import { chromium } from "playwright";
 import sharp from "sharp";
 import { detectAuthor } from "../detectors/author-detector";
 import { detectCategoryPage } from "../detectors/category-detector";
@@ -35,18 +31,15 @@ import type {
   SocialLinksResult,
   TechnologyDetectionResult,
 } from "../types";
-import {
-  fetchRobotsTxt,
-  isPathAllowed,
-  type RobotsRules,
-} from "../utils/robots-parser";
+import type { RobotsRules } from "../utils/robots-parser";
+import { fetchRobotsTxt, isPathAllowed } from "../utils/robots-parser";
 import { shouldCrawlUrl } from "../utils/url-utils";
 
 const DEFAULT_DELAY_BETWEEN_REQUESTS = 100;
 const DEFAULT_MAX_DEPTH = 3;
 const DEFAULT_MAX_PAGES = 100;
 const DEFAULT_CONCURRENCY = 10;
-const httpRegex = /^https?:\/\//;
+const httpRegex = /^https?:\/\//u;
 
 export class WebCrawler {
   private browser: Browser | null = null;
@@ -189,7 +182,7 @@ export class WebCrawler {
 
         // Small yield to prevent tight loop
         if (this.queue.length === 0 && inFlight.size > 0) {
-          await this.delay(10);
+          await WebCrawler.delay(10);
         }
       }
 
@@ -257,7 +250,7 @@ export class WebCrawler {
 
       // Apply delay between requests
       if (this.config.delayBetweenRequests > 0) {
-        await this.delay(this.config.delayBetweenRequests);
+        await WebCrawler.delay(this.config.delayBetweenRequests);
       }
     } finally {
       await this.returnContext(context);
@@ -433,7 +426,7 @@ export class WebCrawler {
       const links = await this.extractLinksFromPage(page);
 
       // Dismiss cookie banner before screenshot
-      await this.dismissCookieBanner(page);
+      await WebCrawler.dismissCookieBanner(page);
 
       // Take screenshot and upload to Vercel Blob (always take screenshots)
       const screenshotUrl = await this.takeAndUploadScreenshot({
@@ -506,7 +499,7 @@ export class WebCrawler {
   /**
    * 🍪 Dismiss cookie consent banner if present
    */
-  private async dismissCookieBanner(page: Page): Promise<void> {
+  private static async dismissCookieBanner(page: Page): Promise<void> {
     const acceptSelectors = [
       // Common French accept buttons
       'button:has-text("Accepter tout")',
@@ -574,7 +567,7 @@ export class WebCrawler {
       // Create a safe filename from the URL
       const safeFilename = normalizedUrl
         .replace(httpRegex, "")
-        .replace(/[^a-zA-Z0-9]/g, "_")
+        .replace(/[^a-zA-Z0-9]/gu, "_")
         .slice(0, 100);
 
       // Branch based on config: local or Vercel Blob
@@ -647,7 +640,7 @@ export class WebCrawler {
   /**
    * ⏳ Delay between requests
    */
-  private delay(ms: number): Promise<void> {
+  private static delay(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
@@ -687,6 +680,7 @@ async function waitForSpaLoad(page: Page) {
 
   // 2. Quick check: is there already visible content?
   const hasContent = await page.evaluate(() => {
+    // biome-ignore lint/performance/useDomNodeTextContent: innerText is intended, it skips hidden and <script> text so only visible content counts
     const bodyText = document.body?.innerText?.trim() || "";
     const hasMainContent =
       document.querySelector('main, [role="main"], article, .content') !== null;
@@ -768,7 +762,7 @@ async function waitForDomStable(page: Page, timeout = 5000, debounce = 300) {
 
 // 📄 Check if title ends with a file extension
 const FILE_EXTENSION_REGEX =
-  /\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|tar|gz|7z|exe|dmg|iso|mp3|mp4|avi|mov|wmv|flv|wav|ogg|jpg|jpeg|png|gif|bmp|svg|webp|ico|txt|csv|xml|json|rtf|odt|ods|odp)$/i;
+  /\.(?:pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|tar|gz|7z|exe|dmg|iso|mp3|mp4|avi|mov|wmv|flv|wav|ogg|jpg|jpeg|png|gif|bmp|svg|webp|ico|txt|csv|xml|json|rtf|odt|ods|odp)$/iu;
 
 function hasFileExtensionInTitle(title: string): boolean {
   if (!title) return false;

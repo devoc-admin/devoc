@@ -2,7 +2,8 @@
 import { MailIcon, MapPinIcon, Smartphone as PhoneIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { ContactLink, type ContactLinkType } from "./components/contact-link";
+import type { ContactLinkType } from "./components/contact-link";
+import { ContactLink } from "./components/contact-link";
 import { Copyright } from "./components/copyright";
 import { Logo } from "./components/logo";
 import { OrangeDecorativeStone } from "./components/orange-decorative-stone";

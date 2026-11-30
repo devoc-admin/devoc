@@ -28,10 +28,8 @@ import { isValidEmailFormat, normalizeReferent } from "../../referent-utils";
 import { PROSPECT_TYPES } from "../buttons/prospect-type-button";
 import { DpoCombobox } from "../combobox/dpo/dpo-combobox";
 import { EditorCombobox } from "../combobox/editor/editor-combobox";
-import {
-  type PlaceResult,
-  PlacesAutocomplete,
-} from "../map/places-autocomplete";
+import type { PlaceResult } from "../map/places-autocomplete";
+import { PlacesAutocomplete } from "../map/places-autocomplete";
 
 // Infer prospect type from Google Places types
 function inferProspectType(

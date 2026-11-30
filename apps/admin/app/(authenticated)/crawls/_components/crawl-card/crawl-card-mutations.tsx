@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { listCrawlsKey } from "../../crawls-keys";
+import type { AddProspectForCrawlParams } from "./crawl-card-actions";
 import {
-  type AddProspectForCrawlParams,
   addProspectForCrawl,
   assignProspectToCrawl,
   updateCrawlAuthor,

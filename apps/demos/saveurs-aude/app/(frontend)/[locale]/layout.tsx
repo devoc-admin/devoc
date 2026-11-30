@@ -13,12 +13,11 @@ import { Footer } from "@/app/(frontend)/[locale]/_components/footer/footer";
 import { Header } from "@/app/(frontend)/[locale]/_components/header/header";
 import { Navbar } from "@/app/(frontend)/[locale]/_components/navbar/navbar";
 import { AnalyticsWrapper } from "@/components/Analytics";
-import {
-  CookieConsent,
-  type CookieConsentConfig,
-} from "@/components/CookieConsent";
+import type { CookieConsentConfig } from "@/components/CookieConsent";
+import { CookieConsent } from "@/components/CookieConsent";
 import { CartAnnouncer } from "@/components/cart-announcer";
-import { type Locale, routing } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { AuthProvider } from "@/lib/auth";
 import { getCurrentCustomer } from "@/lib/auth-actions";
 import { CartProvider } from "@/lib/cart";

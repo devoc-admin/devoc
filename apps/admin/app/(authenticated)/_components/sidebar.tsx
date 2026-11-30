@@ -1,9 +1,9 @@
 "use client";
 import { useSignOut } from "@dev-oc/auth/client";
+import type { LucideIcon } from "lucide-react";
 import {
   ClipboardCheckIcon,
   DoorOpenIcon,
-  type LucideIcon,
   UsersIcon,
   WaypointsIcon,
 } from "lucide-react";

@@ -98,10 +98,10 @@ function pathMatches(path: string, pattern: string): boolean {
 
   // Convert pattern to regex
   const regexPattern = cleanPattern
-    .replace(/[.+?^${}()|[\]\\]/g, "\\$&") // Escape special chars except *
-    .replace(/\*/g, ".*"); // Convert * to .*
+    .replace(/[.+?^${}()|[\]\\]/gu, "\\$&") // Escape special chars except *
+    .replace(/\*/gu, ".*"); // Convert * to .*
 
-  const regex = new RegExp(`^${regexPattern}${hasEndAnchor ? "$" : ""}`, "i");
+  const regex = new RegExp(`^${regexPattern}${hasEndAnchor ? "$" : ""}`, "iu");
 
   return regex.test(path);
 }

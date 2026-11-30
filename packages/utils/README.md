@@ -16,7 +16,10 @@ Petit package ESM exposant des utilitaires sans dépendances. Sous-chemins expor
 import { normalizeUrl, isInternalUrl } from "@dev-oc/utils/url";
 
 const url = normalizeUrl("HTTPS://Example.com//foo");
-const internal = isInternalUrl("https://example.com/page", "https://example.com");
+const internal = isInternalUrl(
+  "https://example.com/page",
+  "https://example.com"
+);
 ```
 
 ## Structure

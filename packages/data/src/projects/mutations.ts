@@ -1,5 +1,6 @@
 import { db } from "@dev-oc/data/db";
-import { type NewProjectStep, projectSteps } from "@dev-oc/data/db/schema";
+import type { NewProjectStep } from "@dev-oc/data/db/schema";
+import { projectSteps } from "@dev-oc/data/db/schema";
 import { eq, sql } from "drizzle-orm";
 
 type CreateProjectStepInput = Omit<

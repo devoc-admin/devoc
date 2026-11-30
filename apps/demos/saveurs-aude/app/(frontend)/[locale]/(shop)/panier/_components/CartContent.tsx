@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { FadeInUp } from "@/components/motion";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip";
 import { Link } from "@/i18n/navigation";
-import { type CartItem as CartItemData, useCart } from "@/lib/cart";
+import type { CartItem as CartItemData } from "@/lib/cart";
+import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
 

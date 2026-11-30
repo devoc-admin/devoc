@@ -57,10 +57,11 @@ export async function detectContactInfo({
 
       // 📞 French phone regex - matches formats like:
       // 01 23 45 67 89, 01.23.45.67.89, 0123456789, +33 1 23 45 67 89
-      const frenchPhoneRegex = /(?:\+33[\s.-]?|0)([1-9])(?:[\s.-]?\d{2}){4}/g;
+      const frenchPhoneRegex =
+        /(?:\+33[\s.-]?|0)(?<firstDigit>[1-9])(?:[\s.-]?\d{2}){4}/gu;
 
       // 📨 Email regex
-      const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+      const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/gu;
 
       // 📄 File extensions to exclude (not valid email TLDs)
       const fileExtensions = new Set([
@@ -109,7 +110,7 @@ export async function detectContactInfo({
       ]);
 
       // 🖼️ Pattern that looks like image retina suffix (e.g., @2x, @3x) to avoid counting them as emails
-      const retinaPattern = /^[0-9]+x(-[0-9]+)?$/i;
+      const retinaPattern = /^[0-9]+x(?:-[0-9]+)?$/iu;
 
       // Validate if string looks like a real email address
       // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Email validation requires multiple sequential checks
@@ -142,14 +143,14 @@ export async function detectContactInfo({
         if (domainName.length < 2) return false;
 
         // Local part should not be purely numeric
-        if (/^[0-9]+$/.test(localPart)) return false;
+        if (/^[0-9]+$/u.test(localPart)) return false;
 
         return true;
       }
 
       // 📬 French postal address pattern: 5-digit postal code followed by city name
       const postalAddressRegex =
-        /(\d{5})\s+([A-ZÀ-ÿ][a-zA-ZÀ-ÿ\s-]+?)(?=[.,\s]*(?:<|$|\n|[0-9]|Tél|Tel|Fax|Email|@))/gi;
+        /(?<postalCode>\d{5})\s+(?<city>[A-ZÀ-ÿ][a-zA-ZÀ-ÿ\s-]+?)(?=[.,\s]*(?:<|$|\n|[0-9]|Tél|Tel|Fax|Email|@))/giu;
 
       // 📞 Determine phone type based on first digit after country code
       function getPhoneType(
@@ -172,7 +173,7 @@ export async function detectContactInfo({
 
       // 📞 Normalize phone number for deduplication
       function normalizePhone(phone: string): string {
-        return phone.replace(/[\s.-]/g, "");
+        return phone.replace(/[\s.-]/gu, "");
       }
 
       // Get prioritized containers to search in order
@@ -247,7 +248,7 @@ export async function detectContactInfo({
                 let firstDigit = "0";
                 if (isInternational) {
                   // Format: +33X... - extract digit after country code
-                  const afterCountryCode = normalized.replace(/^\+\d{2}/, "");
+                  const afterCountryCode = normalized.replace(/^\+\d{2}/u, "");
                   firstDigit = afterCountryCode[0] ?? "0";
                 } else {
                   // Format: 0X... - extract second digit
@@ -269,7 +270,8 @@ export async function detectContactInfo({
           const phoneMatches = text.matchAll(frenchPhoneRegex);
           for (const match of phoneMatches) {
             if (phones.length >= maxPhones) break;
-            const [fullMatch, firstDigit] = match;
+            const [fullMatch] = match;
+            const firstDigit = match.groups?.firstDigit;
             const normalized = normalizePhone(fullMatch);
 
             if (!seenPhones.has(normalized) && firstDigit) {
@@ -327,8 +329,9 @@ export async function detectContactInfo({
           const addressMatches = text.matchAll(postalAddressRegex);
           for (const match of addressMatches) {
             if (addresses.length >= maxAddresses) break;
-            const [rawMatch, postalCode, cityMatch] = match;
-            const city = cityMatch?.trim();
+            const [rawMatch] = match;
+            const postalCode = match.groups?.postalCode;
+            const city = match.groups?.city?.trim();
             const raw = rawMatch.trim();
 
             // Avoid duplicates based on postal code

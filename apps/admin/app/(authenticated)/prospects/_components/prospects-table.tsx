@@ -1,13 +1,12 @@
 "use client";
+import type { Column, SortingState } from "@tanstack/react-table";
 import {
-  type Column,
   columnSizingFeature,
   columnVisibilityFeature,
   createColumnHelper,
   createSortedRowModel,
   flexRender,
   rowSortingFeature,
-  type SortingState,
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";

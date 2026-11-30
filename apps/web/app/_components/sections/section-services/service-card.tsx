@@ -1,5 +1,7 @@
-import { ArrowUpRightIcon, type LucideIcon } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { Fragment } from "react";
 import { BorderGlow } from "@/components/react-bits/border-glow";
 import { cn } from "@/lib/utils";
 export function ServiceCard({

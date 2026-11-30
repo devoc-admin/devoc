@@ -5,6 +5,7 @@
 This project uses **Biome** for linting and formatting, not ESLint. Never add eslint-disable comments - use biome-ignore instead when necessary.
 
 Example:
+
 ```typescript
 // biome-ignore lint/suspicious/noEmptyBlockStatements: exception
 ```
@@ -28,6 +29,7 @@ When an element has many Tailwind classes, split them into multiple strings usin
 9. **Responsive variants** (sm:flex, md:text-lg)
 
 Example:
+
 ```tsx
 className={cn(
   "absolute z-20",

@@ -1,10 +1,6 @@
 "use client";
-import {
-  CrownIcon,
-  type LucideIcon,
-  MapPinIcon,
-  ShieldCheckIcon,
-} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { CrownIcon, MapPinIcon, ShieldCheckIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function BadgeSouverain() {

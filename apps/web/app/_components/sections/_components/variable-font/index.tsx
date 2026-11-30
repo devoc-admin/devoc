@@ -1,5 +1,6 @@
 "use client";
-import { type RefObject, useEffect, useRef } from "react";
+import type { RefObject } from "react";
+import { useEffect, useRef } from "react";
 import { useMatchMedia } from "@/hooks/use-match-media";
 import { cn } from "@/lib/utils";
 import s from "./style.module.css";
