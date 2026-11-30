@@ -8,9 +8,9 @@ name: "Migrate"
 # so changes here only take effect once merged to main.
 on:
   workflow_run:
-    workflows: ["Github Actions"]
-    types: [completed]
-    branches: [main]
+    workflows: [ "Github Actions" ]
+    types: [ completed ]
+    branches: [ main ]
   workflow_dispatch:
 
 concurrency:

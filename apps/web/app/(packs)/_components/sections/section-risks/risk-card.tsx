@@ -1,4 +1,5 @@
 "use client";
+import type { LucideIcon } from "lucide-react";
 import {
   BanknoteIcon,
   BugIcon,
@@ -7,7 +8,6 @@ import {
   FishingRod,
   FrownIcon,
   HammerIcon,
-  type LucideIcon,
   UserCheckIcon,
 } from "lucide-react";
 import { FadeUp } from "@/components/dev-oc/animations/fade-up";

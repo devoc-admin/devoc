@@ -19,31 +19,31 @@ export async function detectAuthor({
     const PATTERNS = {
       // Keywords indicating a web agency in title/aria-label/text
       agencyKeywords:
-        /agence|conseil|communication|digital|web|studio|design|d[ée]veloppement|cr[ée]ation/i,
+        /agence|conseil|communication|digital|web|studio|design|d[ée]veloppement|cr[ée]ation/iu,
       // More restrictive pattern for footer text (requires uppercase start)
       footerSignature:
-        /(?:réalis[ée]s?\s+par|réalisation\s*[:.]?|cr[ée]dit[s]?\s*[:.]?|con[cç]u\s+par|d[ée]velopp[ée]\s+par|cr[ée]ation\s*[:.]?|site\s+(?:web\s+)?par|powered\s+by|made\s+by|built\s+by|\bby\s+|designer\s*[:.]?|d[ée]veloppeur\s*[:.]?|developer\s*[:.]?)\s*([A-ZÀ-ÿ][\w\sÀ-ÿ&.-]+)/i,
+        /(?:réalis[ée]s?\s+par|réalisation\s*[:.]?|cr[ée]dit[s]?\s*[:.]?|con[cç]u\s+par|d[ée]velopp[ée]\s+par|cr[ée]ation\s*[:.]?|site\s+(?:web\s+)?par|powered\s+by|made\s+by|built\s+by|\bby\s+|designer\s*[:.]?|d[ée]veloppeur\s*[:.]?|developer\s*[:.]?)\s*(?<name>[A-ZÀ-ÿ][\w\sÀ-ÿ&.-]+)/iu,
       // Pattern to extract name after signature keywords
       signatureExtraction:
-        /(?:réalis[ée]s?\s+par|réalisation\s*[:.]?|cr[ée]dit[s]?\s*[:.]?|con[cç]u\s+par|d[ée]velopp[ée]\s+par|cr[ée]ation\s*[:.]?|site\s+(?:web\s+)?par|powered\s+by|made\s+by|built\s+by|\bby\s+|designer\s*[:.]?|d[ée]veloppeur\s*[:.]?|developer\s*[:.]?)\s*(.+)/i,
+        /(?:réalis[ée]s?\s+par|réalisation\s*[:.]?|cr[ée]dit[s]?\s*[:.]?|con[cç]u\s+par|d[ée]velopp[ée]\s+par|cr[ée]ation\s*[:.]?|site\s+(?:web\s+)?par|powered\s+by|made\s+by|built\s+by|\bby\s+|designer\s*[:.]?|d[ée]veloppeur\s*[:.]?|developer\s*[:.]?)\s*(?<name>.+)/iu,
       // Keywords indicating a signature in aria-label
-      signatureKeywords: /réalis|créa|agence|site\s+par/i,
+      signatureKeywords: /réalis|créa|agence|site\s+par/iu,
       // Patterns to detect signature text
       text: [
-        /réalis[ée]s?\s+par/i,
-        /réalisation\s*[:.]?/i,
-        /cr[ée]dit[s]?\s*[:.]?/i,
-        /con[cç]u\s+par/i,
-        /d[ée]velopp[ée]\s+par/i,
-        /cr[ée]ation\s*[:.]?/i,
-        /site\s+(web\s+)?par/i,
-        /powered\s+by/i,
-        /made\s+by/i,
-        /built\s+by/i,
-        /\bby\s+/i,
-        /designer\s*[:.]?/i,
-        /d[ée]veloppeur\s*[:.]?/i,
-        /developer\s*[:.]?/i,
+        /réalis[ée]s?\s+par/iu,
+        /réalisation\s*[:.]?/iu,
+        /cr[ée]dit[s]?\s*[:.]?/iu,
+        /con[cç]u\s+par/iu,
+        /d[ée]velopp[ée]\s+par/iu,
+        /cr[ée]ation\s*[:.]?/iu,
+        /site\s+(?:web\s+)?par/iu,
+        /powered\s+by/iu,
+        /made\s+by/iu,
+        /built\s+by/iu,
+        /\bby\s+/iu,
+        /designer\s*[:.]?/iu,
+        /d[ée]veloppeur\s*[:.]?/iu,
+        /developer\s*[:.]?/iu,
       ],
     };
 
@@ -145,7 +145,7 @@ export async function detectAuthor({
     ): AuthorDetectionResult | null {
       try {
         const linkUrl = new URL(href);
-        if (/agence/i.test(linkUrl.hostname)) {
+        if (/agence/iu.test(linkUrl.hostname)) {
           return {
             foundVia: "url" as const,
             name: text || linkUrl.hostname.replace("www.", ""),
@@ -169,11 +169,13 @@ export async function detectAuthor({
       const textMatch = text.match(PATTERNS.signatureExtraction);
       const parentMatch = parentText.match(PATTERNS.signatureExtraction);
 
-      if (textMatch?.[1]) {
-        return textMatch[1].trim();
+      const textName = textMatch?.groups?.name;
+      if (textName) {
+        return textName.trim();
       }
-      if (parentMatch?.[1]) {
-        return parentMatch[1].trim();
+      const parentName = parentMatch?.groups?.name;
+      if (parentName) {
+        return parentName.trim();
       }
 
       // Fallback to hostname
@@ -223,10 +225,11 @@ export async function detectAuthor({
       const footerText = footerArea.textContent || "";
       const footerMatch = footerText.match(PATTERNS.footerSignature);
 
-      if (footerMatch?.[1]) {
-        const extractedName = footerMatch[1]
+      const footerName = footerMatch?.groups?.name;
+      if (footerName) {
+        const extractedName = footerName
           .trim()
-          .replace(/[.,;:!?]+$/, "")
+          .replace(/[.,;:!?]+$/u, "")
           .slice(0, 100);
 
         if (extractedName.length >= 2) {
@@ -276,7 +279,7 @@ export async function detectAuthor({
       if (surroundingResult) return surroundingResult;
 
       // Store first link containing "agence" as fallback
-      if (!agenceFallback && /agence/i.test(text)) {
+      if (!agenceFallback && /agence/iu.test(text)) {
         agenceFallback = { name: text, url: href };
       }
     }

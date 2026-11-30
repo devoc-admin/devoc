@@ -36,30 +36,30 @@ Chaque app et package a son propre `readme.md` avec le détail de ses scripts.
 
 ## Applications et packages
 
-| Workspace | Chemin | Rôle |
-|-----------|--------|------|
-| `web` | `apps/web` | Next.js 16 (App Router, Turbopack). Vitrine publique : animations GSAP / Motion / Three.js, pages packs et pages légales. Port 3000 |
-| `admin` | `apps/admin` | Next.js 16 (App Router, Turbopack). Back-office : better-auth, Postgres/Neon via Drizzle ORM, files Inngest, Vercel Blob. Port 3001 |
-| `clients` | `apps/clients` | Next.js 16 (App Router, Turbopack). Espace clients, template vierge. Port 3002 |
-| `email` | `apps/email` | Templates transactionnels React Email, avec preview live dans le navigateur |
-| `cagnolhes` | `apps/demos/cagnolhes` | Démo prospect : landing Next.js 16, shadcn/ui, Base UI. Port 3000 |
-| `saveurs-aude` | `apps/demos/saveurs-aude` | Démo prospect : e-commerce Next.js 16 + Payload CMS (Postgres, Stripe, Resend). Port 3000 |
-| `@dev-oc/auth` | `packages/auth` | Authentification better-auth (serveur, route, proxy, hooks client). Consommé par `admin` et `clients` |
-| `@dev-oc/data` | `packages/data` | Schéma Drizzle, client Neon et migrations de la base partagée. Consommé par `admin` |
-| `@dev-oc/crawler` | `packages/crawler` | Crawl de pages, extraction de métadonnées et détection de technologies. Consommé par `admin` |
-| `@dev-oc/utils` | `packages/utils` | Helpers sans dépendances, exportés en sous-chemins (`/url`, `/dates`) |
+| Workspace         | Chemin                    | Rôle                                                                                                                                |
+| ----------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `web`             | `apps/web`                | Next.js 16 (App Router, Turbopack). Vitrine publique : animations GSAP / Motion / Three.js, pages packs et pages légales. Port 3000 |
+| `admin`           | `apps/admin`              | Next.js 16 (App Router, Turbopack). Back-office : better-auth, Postgres/Neon via Drizzle ORM, files Inngest, Vercel Blob. Port 3001 |
+| `clients`         | `apps/clients`            | Next.js 16 (App Router, Turbopack). Espace clients, template vierge. Port 3002                                                      |
+| `email`           | `apps/email`              | Templates transactionnels React Email, avec preview live dans le navigateur                                                         |
+| `cagnolhes`       | `apps/demos/cagnolhes`    | Démo prospect : landing Next.js 16, shadcn/ui, Base UI. Port 3000                                                                   |
+| `saveurs-aude`    | `apps/demos/saveurs-aude` | Démo prospect : e-commerce Next.js 16 + Payload CMS (Postgres, Stripe, Resend). Port 3000                                           |
+| `@dev-oc/auth`    | `packages/auth`           | Authentification better-auth (serveur, route, proxy, hooks client). Consommé par `admin` et `clients`                               |
+| `@dev-oc/data`    | `packages/data`           | Schéma Drizzle, client Neon et migrations de la base partagée. Consommé par `admin`                                                 |
+| `@dev-oc/crawler` | `packages/crawler`        | Crawl de pages, extraction de métadonnées et détection de technologies. Consommé par `admin`                                        |
+| `@dev-oc/utils`   | `packages/utils`          | Helpers sans dépendances, exportés en sous-chemins (`/url`, `/dates`)                                                               |
 
 `tooling/typescript-config` n'est pas un package npm : c'est un dossier de `tsconfig` que les workspaces étendent par chemin relatif.
 
 ## Prérequis
 
-| Outil | Requis | Installation |
-|-------|--------|--------------|
-| [Bun](https://bun.sh) | oui — runtime et gestionnaire de paquets | `brew install oven-sh/bun/bun` |
-| [Git](https://git-scm.com/) | oui | `brew install git` |
-| [Node.js](https://nodejs.org/) | oui — `.envrc` s'arrête sans lui, et certains outils s'y appuient | `brew install node` |
-| [direnv](https://direnv.net/) | oui — prépare l'environnement automatiquement | `brew install direnv` |
-| [just](https://github.com/casey/just) | optionnel — raccourcis du `Justfile` | `brew install just` |
+| Outil                                 | Requis                                                            | Installation                   |
+| ------------------------------------- | ----------------------------------------------------------------- | ------------------------------ |
+| [Bun](https://bun.sh)                 | oui — runtime et gestionnaire de paquets                          | `brew install oven-sh/bun/bun` |
+| [Git](https://git-scm.com/)           | oui                                                               | `brew install git`             |
+| [Node.js](https://nodejs.org/)        | oui — `.envrc` s'arrête sans lui, et certains outils s'y appuient | `brew install node`            |
+| [direnv](https://direnv.net/)         | oui — prépare l'environnement automatiquement                     | `brew install direnv`          |
+| [just](https://github.com/casey/just) | optionnel — raccourcis du `Justfile`                              | `brew install just`            |
 
 La version de Bun utilisée par le repo est épinglée dans le champ `packageManager` du `package.json` racine ; la CI s'en sert pour installer la même.
 
@@ -98,13 +98,13 @@ bun x turbo ci                      # lint + format + assist, sans écriture
 bun x turbo boundaries              # vérifie les frontières entre workspaces
 ```
 
-| Tâche | Ce qu'elle fait |
-|-------|-----------------|
-| `dev` | Serveur de développement (persistante, non mise en cache) |
-| `build` | Build de production. Toutes les apps Next en ont un (`web`, `admin`, `clients`, `cagnolhes`, `saveurs-aude`) |
-| `ci` | `biome ci` : lint + format + assist en une passe, sans écriture — ce que lance la CI |
-| `lint` | `ultracite check` (Biome) |
-| `typecheck` | `tsc --noEmit` |
+| Tâche       | Ce qu'elle fait                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `dev`       | Serveur de développement (persistante, non mise en cache)                                                    |
+| `build`     | Build de production. Toutes les apps Next en ont un (`web`, `admin`, `clients`, `cagnolhes`, `saveurs-aude`) |
+| `ci`        | `biome ci` : lint + format + assist en une passe, sans écriture — ce que lance la CI                         |
+| `lint`      | `ultracite check` (Biome)                                                                                    |
+| `typecheck` | `tsc --noEmit`                                                                                               |
 
 Ce sont les tâches du `turbo.json` racine (plus `format`). `saveurs-aude` déclare en plus, dans son propre `turbo.json`, `gen:types` et `gen:map` (lancées avant son `build`), `gen:check`, `db:deploy` et `db:migration:check`. `lint:fix` et `format:fix` existent en scripts de workspace uniquement : lancez-les avec `bun run --filter <app> lint:fix`.
 
@@ -151,11 +151,11 @@ bun run update                           # mise à jour interactive, récursive,
 
 Installés automatiquement par `.envrc`, définis dans `lefthook.yml` :
 
-| Hook | Vérifications |
-|------|---------------|
+| Hook         | Vérifications                                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `pre-commit` | `ultracite fix` sur les fichiers indexés (corrections réindexées), `turbo typecheck --affected`, `turbo boundaries` |
-| `commit-msg` | `commitlint` |
-| `pre-push` | `bun install --frozen-lockfile` — le lockfile doit être à jour |
+| `commit-msg` | `commitlint`                                                                                                        |
+| `pre-push`   | `bun install --frozen-lockfile` — le lockfile doit être à jour                                                      |
 
 ### Messages de commit
 
@@ -173,27 +173,27 @@ workspace (`apps/admin/.env.local`, etc.). Ils sont chargés trois fois plutôt
 qu'une : par `.envrc` (direnv), par Next.js et par Bun lui-même — aucun wrapper
 n'est nécessaire autour des scripts.
 
-| Workspace | Variables |
-|-----------|-----------|
-| `apps/web` | aucune |
-| `apps/clients` | aucune |
-| `apps/admin` | `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BLOB_READ_WRITE_TOKEN`, `VERCEL_BLOB_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `INNGEST_DEV` |
-| `apps/demos/cagnolhes` | aucune |
+| Workspace                 | Variables                                                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`                | aucune                                                                                                                                        |
+| `apps/clients`            | aucune                                                                                                                                        |
+| `apps/admin`              | `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BLOB_READ_WRITE_TOKEN`, `VERCEL_BLOB_URL`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `INNGEST_DEV`            |
+| `apps/demos/cagnolhes`    | aucune                                                                                                                                        |
 | `apps/demos/saveurs-aude` | `DATABASE_URL`, `PAYLOAD_SECRET`, `BLOB_READ_WRITE_TOKEN`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_URL`, clés Stripe et Resend — voir son readme |
 
 En production, les variables sont définies dans le dashboard Vercel de chaque
 app, pour les environnements **Production** et **Preview**. Les variables
-marquées *sensitive* ne peuvent pas être récupérées en local avec
+marquées _sensitive_ ne peuvent pas être récupérées en local avec
 `vercel env pull`.
 
 ### Secrets GitHub Actions
 
 Dans **Settings → Secrets and variables → Actions** :
 
-| Secret | Utilisé par | Rôle |
-|--------|-------------|------|
-| `DATABASE_URL` | `ci.yml` (job build) | Base partagée : `@dev-oc/auth` la vérifie pendant le `next build` |
-| `DATABASE_URL` | `migrate.yml` (environnement `production`) | Postgres de production, pour les migrations Drizzle |
+| Secret         | Utilisé par                                | Rôle                                                              |
+| -------------- | ------------------------------------------ | ----------------------------------------------------------------- |
+| `DATABASE_URL` | `ci.yml` (job build)                       | Base partagée : `@dev-oc/auth` la vérifie pendant le `next build` |
+| `DATABASE_URL` | `migrate.yml` (environnement `production`) | Postgres de production, pour les migrations Drizzle               |
 
 Le build de `saveurs-aude` en CI n'utilise aucun secret : il tourne sur un
 Postgres jetable avec un `PAYLOAD_SECRET` factice.
@@ -206,13 +206,13 @@ Postgres jetable avec un `PAYLOAD_SECRET` factice.
 
 Le build et le déploiement des apps sont assurés par l'intégration Git de Vercel, pas par GitHub Actions : chaque push sur `main` déclenche un déploiement de production, chaque PR une preview. Les variables d'environnement de build vivent dans le dashboard Vercel de chaque projet.
 
-| Projet Vercel | App |
-|---------------|-----|
-| `devoc-web` | `web` |
-| `devoc-admin` | `admin` |
-| `devoc-clients` | `clients` |
-| `demo-cagnolhes` | `cagnolhes` |
-| `devoc` | `saveurs-aude` — migrations Payload lancées par le build (`vercel.json`) |
+| Projet Vercel    | App                                                                      |
+| ---------------- | ------------------------------------------------------------------------ |
+| `devoc-web`      | `web`                                                                    |
+| `devoc-admin`    | `admin`                                                                  |
+| `devoc-clients`  | `clients`                                                                |
+| `demo-cagnolhes` | `cagnolhes`                                                              |
+| `devoc`          | `saveurs-aude` — migrations Payload lancées par le build (`vercel.json`) |
 
 `main` est protégée : les changements passent obligatoirement par une pull request avec les checks de la CI au vert.
 

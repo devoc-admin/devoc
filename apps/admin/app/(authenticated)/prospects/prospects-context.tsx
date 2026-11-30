@@ -2,18 +2,10 @@
 "use client";
 import type { Prospect } from "@dev-oc/data/db/schema";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
-import {
-  defaultProspectsContext,
-  type ProspectsContext,
-  type ViewMode,
-} from "./prospect-types";
+import type { ReactNode } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
+import type { ProspectsContext, ViewMode } from "./prospect-types";
+import { defaultProspectsContext } from "./prospect-types";
 import {
   useAddProspectMutation,
   useDeleteProspectMutation,

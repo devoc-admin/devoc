@@ -18,9 +18,9 @@ bun run export    # exporte les templates en HTML dans out/
 
 ## Scripts
 
-| Script | Description |
-|--------|-------------|
-| `bun dev` | Devserver React Email |
-| `bun run export` | Export des templates (HTML) dans `out/` |
-| `bun lint` | Lint via ultracite |
-| `bun run ci` | `biome ci` — lint + format + assist, sans écriture (utilisé par la CI) |
+| Script           | Description                                                            |
+| ---------------- | ---------------------------------------------------------------------- |
+| `bun dev`        | Devserver React Email                                                  |
+| `bun run export` | Export des templates (HTML) dans `out/`                                |
+| `bun lint`       | Lint via ultracite                                                     |
+| `bun run ci`     | `biome ci` — lint + format + assist, sans écriture (utilisé par la CI) |

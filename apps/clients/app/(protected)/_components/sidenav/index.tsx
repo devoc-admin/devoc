@@ -8,7 +8,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { getCustomer, getMyCustomers } from "@/lib/customers";
-import { NavSelect, type NavSelectOption } from "./_components/nav-select";
+import type { NavSelectOption } from "./_components/nav-select";
+import { NavSelect } from "./_components/nav-select";
 import { SidenavFooter } from "./_components/sidenav-footer";
 import { SidenavHeader } from "./_components/sidenav-header";
 import { SidenavItem } from "./_components/sidenav-item";

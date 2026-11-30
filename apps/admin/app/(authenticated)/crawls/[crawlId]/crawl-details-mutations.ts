@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { CrawlDetailsResult, PageCategory } from "./crawl-details-actions";
 import {
-  type CrawlDetailsResult,
   deleteCrawledPage,
-  type PageCategory,
   updatePageAuditSelection,
   updatePageCategory,
 } from "./crawl-details-actions";

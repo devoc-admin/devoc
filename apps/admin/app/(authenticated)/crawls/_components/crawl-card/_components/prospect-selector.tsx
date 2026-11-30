@@ -39,10 +39,8 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { PROSPECT_TYPES } from "../../../../prospects/_components/buttons/prospect-type-button";
-import {
-  type PlaceResult,
-  PlacesAutocomplete,
-} from "../../../../prospects/_components/map/places-autocomplete";
+import type { PlaceResult } from "../../../../prospects/_components/map/places-autocomplete";
+import { PlacesAutocomplete } from "../../../../prospects/_components/map/places-autocomplete";
 import { inferProspectType } from "../../../../prospects/prospects-utils";
 import { useCrawlCardContext } from "../crawl-card-context";
 import {

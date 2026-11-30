@@ -24,16 +24,16 @@ bun run inngest   # dans un second terminal, devserver Inngest
 
 ## Scripts utiles
 
-| Script | Description |
-|--------|-------------|
-| `bun dev` | Serveur Next.js (Turbopack, port 3001, exposé sur le réseau local) |
-| `bun build` / `bun start` | Build et exécution production |
-| `bun run typecheck` | Vérification TypeScript |
-| `bun lint` | Lint via ultracite |
-| `bun run ci` | `biome ci` — lint + format + assist, sans écriture (utilisé par la CI) |
-| `bun run inngest` | Démarre le devserver Inngest |
-| `bun run create-admin` | Crée un compte administrateur |
-| `bun run seed-rgaa` | Seed du référentiel RGAA |
+| Script                    | Description                                                            |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `bun dev`                 | Serveur Next.js (Turbopack, port 3001, exposé sur le réseau local)     |
+| `bun build` / `bun start` | Build et exécution production                                          |
+| `bun run typecheck`       | Vérification TypeScript                                                |
+| `bun lint`                | Lint via ultracite                                                     |
+| `bun run ci`              | `biome ci` — lint + format + assist, sans écriture (utilisé par la CI) |
+| `bun run inngest`         | Démarre le devserver Inngest                                           |
+| `bun run create-admin`    | Crée un compte administrateur                                          |
+| `bun run seed-rgaa`       | Seed du référentiel RGAA                                               |
 
 ## Variables d'environnement
 

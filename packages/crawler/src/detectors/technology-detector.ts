@@ -8,13 +8,13 @@ import type {
   FrenchTechDetection,
   TechnologyDetectionResult,
 } from "../types";
+import type { TechPattern } from "./patterns";
 import {
   ACCESSIBILITY_TOOLS,
   CONSENT_MANAGERS,
   FRENCH_ANALYTICS,
   FRENCH_CMS,
   HOSTING_PROVIDERS,
-  type TechPattern,
 } from "./patterns";
 
 // Technology patterns from wapalyzer package

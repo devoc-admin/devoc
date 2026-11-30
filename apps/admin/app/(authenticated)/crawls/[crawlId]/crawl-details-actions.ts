@@ -1,11 +1,7 @@
 "use server";
 import { db } from "@dev-oc/data/db";
-import {
-  type CrawledPage,
-  crawl,
-  crawledPage,
-  type pageCategoryEnum,
-} from "@dev-oc/data/db/schema";
+import type { CrawledPage, pageCategoryEnum } from "@dev-oc/data/db/schema";
+import { crawl, crawledPage } from "@dev-oc/data/db/schema";
 import { and, eq } from "drizzle-orm";
 
 // --------------------------------------

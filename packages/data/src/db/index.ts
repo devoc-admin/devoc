@@ -1,6 +1,5 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
-// biome-ignore lint/performance/noNamespaceImport: Drizzle ORM requires all schema exports as namespace
 import * as schema from "./schema";
 
 type Db = ReturnType<typeof drizzle<typeof schema>>;

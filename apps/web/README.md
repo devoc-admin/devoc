@@ -19,13 +19,13 @@ bun dev           # http://localhost:3000
 
 ## Scripts utiles
 
-| Script | Description |
-|--------|-------------|
-| `bun dev` | Serveur Next.js (Turbopack, exposé sur le réseau local) |
-| `bun build` / `bun start` | Build et exécution production |
-| `bun run typecheck` | Vérification TypeScript |
-| `bun lint` | Lint via ultracite |
-| `bun run ci` | `biome ci` — lint + format + assist, sans écriture (utilisé par la CI) |
+| Script                    | Description                                                            |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `bun dev`                 | Serveur Next.js (Turbopack, exposé sur le réseau local)                |
+| `bun build` / `bun start` | Build et exécution production                                          |
+| `bun run typecheck`       | Vérification TypeScript                                                |
+| `bun lint`                | Lint via ultracite                                                     |
+| `bun run ci`              | `biome ci` — lint + format + assist, sans écriture (utilisé par la CI) |
 
 ## Variables d'environnement
 

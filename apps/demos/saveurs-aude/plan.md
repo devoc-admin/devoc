@@ -10,40 +10,40 @@ Le design s'inspire d'une esthétique nostalgique et artisanale (type Comptoir d
 
 ## Stack technique
 
-| Outil | Rôle |
-|---|---|
-| **Next.js 15** (App Router) | Framework principal, SSR/SSG |
-| **TypeScript** | Typage strict |
-| **Payload CMS 3** | CMS headless intégré en plugin Next.js |
-| **Drizzle ORM** | ORM (utilisé via Payload + PostgreSQL adapter) |
-| **PostgreSQL (Neon)** | Base de données |
-| **Tailwind CSS 4** | Styles utilitaires |
-| **Biome** | Linter + formatter (remplace ESLint + Prettier) |
-| **Bun** | Runtime + package manager |
-| **Vercel** | Hébergement + déploiement |
-| **Vercel Blob Storage** | Stockage des images et assets (via `@payloadcms/storage-vercel-blob`) — voir note ci-dessous |
-| **Vercel Analytics** | Analytics privacy-friendly |
-| **GitHub** | Dépôt de code |
-| **GitHub Actions** | CI/CD |
-| **Stripe Checkout** | Paiement en ligne |
-| **Resend + react-email** | Emails transactionnels + newsletter |
-| **next-intl** | i18n (routing + textes statiques) |
-| **Payload localized fields** | i18n du contenu dynamique CMS |
-| **Nuqs** | Gestion des search params (filtres catalogue) |
-| **Zod** | Validation de schémas |
-| **Motion** | Animations légères (anciennement Framer Motion) |
-| **Tanstack Form** | Gestion des formulaires |
+| Outil                        | Rôle                                                                                         |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| **Next.js 15** (App Router)  | Framework principal, SSR/SSG                                                                 |
+| **TypeScript**               | Typage strict                                                                                |
+| **Payload CMS 3**            | CMS headless intégré en plugin Next.js                                                       |
+| **Drizzle ORM**              | ORM (utilisé via Payload + PostgreSQL adapter)                                               |
+| **PostgreSQL (Neon)**        | Base de données                                                                              |
+| **Tailwind CSS 4**           | Styles utilitaires                                                                           |
+| **Biome**                    | Linter + formatter (remplace ESLint + Prettier)                                              |
+| **Bun**                      | Runtime + package manager                                                                    |
+| **Vercel**                   | Hébergement + déploiement                                                                    |
+| **Vercel Blob Storage**      | Stockage des images et assets (via `@payloadcms/storage-vercel-blob`) — voir note ci-dessous |
+| **Vercel Analytics**         | Analytics privacy-friendly                                                                   |
+| **GitHub**                   | Dépôt de code                                                                                |
+| **GitHub Actions**           | CI/CD                                                                                        |
+| **Stripe Checkout**          | Paiement en ligne                                                                            |
+| **Resend + react-email**     | Emails transactionnels + newsletter                                                          |
+| **next-intl**                | i18n (routing + textes statiques)                                                            |
+| **Payload localized fields** | i18n du contenu dynamique CMS                                                                |
+| **Nuqs**                     | Gestion des search params (filtres catalogue)                                                |
+| **Zod**                      | Validation de schémas                                                                        |
+| **Motion**                   | Animations légères (anciennement Framer Motion)                                              |
+| **Tanstack Form**            | Gestion des formulaires                                                                      |
 
 ### Note : Vercel Blob Storage + Payload 3
 
 L'adapter officiel `@payloadcms/storage-vercel-blob` existe et est maintenu par l'équipe Payload. Cependant, plusieurs limitations sont documentées (février 2026) :
 
-| Problème | Impact | Contournement |
-|---|---|---|
-| **Limite 4.5 MB** upload serveur (contrainte Vercel serverless) | Fichiers > 4.5 MB échouent | Activer `clientUploads: true` |
-| **Client uploads intermittents** (issue #14709) | Échecs sporadiques avec "unsupported file type" | Retry ou réduction des uploads en masse |
-| **Image cropping corrompu** (issue #15267) | WebP/JPEG corrompus après crop | Désactiver le crop ou cropper avant upload |
-| **SSRF blocking** sur crop (contrainte Vercel) | Crop serveur bloqué par Vercel | Crop côté client uniquement |
+| Problème                                                        | Impact                                          | Contournement                              |
+| --------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------ |
+| **Limite 4.5 MB** upload serveur (contrainte Vercel serverless) | Fichiers > 4.5 MB échouent                      | Activer `clientUploads: true`              |
+| **Client uploads intermittents** (issue #14709)                 | Échecs sporadiques avec "unsupported file type" | Retry ou réduction des uploads en masse    |
+| **Image cropping corrompu** (issue #15267)                      | WebP/JPEG corrompus après crop                  | Désactiver le crop ou cropper avant upload |
+| **SSRF blocking** sur crop (contrainte Vercel)                  | Crop serveur bloqué par Vercel                  | Crop côté client uniquement                |
 
 **Décision** : on utilise Vercel Blob avec `clientUploads: true` et sans crop serveur. Si les bugs client uploads sont trop bloquants à l'étape 1, on bascule sur **Cloudflare R2 via `@payloadcms/storage-s3`** (S3-compatible, free tier généreux, pas de limite upload). Cette décision sera prise à l'étape 1 après test.
 
@@ -58,6 +58,7 @@ L'architecture et les patterns de code s'inspirent directement de **`dev-oc/apps
 ### Patterns à reproduire
 
 **Structure par feature :**
+
 ```
 [feature]/
 ├── page.tsx                    # Server Component mince : Suspense + Skeleton
@@ -71,6 +72,7 @@ L'architecture et les patterns de code s'inspirent directement de **`dev-oc/apps
 ```
 
 **Pages Server Component minces :**
+
 ```tsx
 // page.tsx — délègue immédiatement
 export default function Page() {
@@ -83,12 +85,15 @@ export default function Page() {
 ```
 
 **Actions serveur avec `ActionResult<T>` :**
+
 ```tsx
 // Type discriminé universel dans /lib/api.ts
 export type ActionResult<T = void> = ActionSuccess<T> | ActionFailure;
 
 // Chaque action : try/catch + getErrorMessage
-export async function createProduct(data: NewProduct): Promise<ActionResult<Product>> {
+export async function createProduct(
+  data: NewProduct
+): Promise<ActionResult<Product>> {
   try {
     const result = await db.insert(products).values(data).returning();
     return { success: true, response: result };
@@ -99,6 +104,7 @@ export async function createProduct(data: NewProduct): Promise<ActionResult<Prod
 ```
 
 **Types dérivés, jamais dupliqués :**
+
 ```tsx
 type: only (jamais interface)
 // Types dérivés du schéma : $inferSelect / $inferInsert
@@ -107,6 +113,7 @@ type: only (jamais interface)
 ```
 
 **Formulaires Tanstack Form :**
+
 ```tsx
 // validators.onSubmit (sync) + onSubmitAsync (server action)
 // <form.Subscribe> pour l'état de soumission
@@ -114,12 +121,17 @@ type: only (jamais interface)
 ```
 
 **État URL avec Nuqs :**
+
 ```tsx
 const [category, setCategory] = useQueryState("category");
-const [sort, setSort] = useQueryState("sort", parseAsStringLiteral(sortOptions).withDefault("newest"));
+const [sort, setSort] = useQueryState(
+  "sort",
+  parseAsStringLiteral(sortOptions).withDefault("newest")
+);
 ```
 
 **Styling :**
+
 ```tsx
 // cn() multi-lignes groupées, shadcn/ui, Lucide icons
 // React.ComponentProps<"div"> pour les wrappers primitifs
@@ -130,12 +142,12 @@ const [sort, setSort] = useQueryState("sort", parseAsStringLiteral(sortOptions).
 
 Le projet Saveurs d'Aude utilise Payload CMS 3 intégré à Next.js, ce qui modifie certains patterns :
 
-| Pattern dev-oc | Adaptation Saveurs d'Aude |
-|---|---|
-| Drizzle direct (`db.select()...`) | **Payload Local API** côté serveur (`payload.find()`, `payload.create()`) — Drizzle reste sous le capot via Payload |
-| Actions retournant `ActionResult<T>` | Même pattern, mais les queries passent par Payload Local API au lieu de Drizzle direct |
-| TanStack Query pour tout | Server Components + Payload Local API pour le rendu initial, TanStack Query uniquement pour les mutations et l'interactivité client |
-| Schéma Drizzle comme source de types | Collections Payload comme source de types (types auto-générés par Payload) |
+| Pattern dev-oc                       | Adaptation Saveurs d'Aude                                                                                                           |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Drizzle direct (`db.select()...`)    | **Payload Local API** côté serveur (`payload.find()`, `payload.create()`) — Drizzle reste sous le capot via Payload                 |
+| Actions retournant `ActionResult<T>` | Même pattern, mais les queries passent par Payload Local API au lieu de Drizzle direct                                              |
+| TanStack Query pour tout             | Server Components + Payload Local API pour le rendu initial, TanStack Query uniquement pour les mutations et l'interactivité client |
+| Schéma Drizzle comme source de types | Collections Payload comme source de types (types auto-générés par Payload)                                                          |
 
 ### Exigences de qualité
 
@@ -157,23 +169,23 @@ Le code produit doit être **concis, moderne et idiomatique**. Chaque ligne doit
 
 Pour atteindre ces objectifs, les outils suivants seront utilisés pendant le développement :
 
-| Outil | Rôle |
-|---|---|
+| Outil                            | Rôle                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | **Context7 MCP** (déjà connecté) | Consultation de la documentation à jour de chaque librairie pour toujours utiliser les API les plus récentes |
-| **Biome** | Lint + format automatique, détection de patterns obsolètes |
-| **TypeScript strict mode** | `strict: true`, `noUncheckedIndexedAccess`, inférence maximale |
+| **Biome**                        | Lint + format automatique, détection de patterns obsolètes                                                   |
+| **TypeScript strict mode**       | `strict: true`, `noUncheckedIndexedAccess`, inférence maximale                                               |
 
 ### MCPs et plugins recommandés
 
 Pour améliorer la qualité du code produit, les MCPs/plugins suivants peuvent être activés :
 
-| MCP / Plugin | Ce qu'il apporte |
-|---|---|
-| **Context7** (actif) | Doc à jour de Next.js, Payload, Tailwind, Stripe, etc. — évite les API dépréciées |
-| **@anthropic/claude-code-prettier** ou **Biome plugin** | Format automatique à chaque écriture de fichier |
-| **MCP Playwright** (`@anthropic/mcp-playwright`) | Test visuel des pages rendues — vérification du rendu sans quitter le terminal |
-| **MCP Stripe** (officiel Stripe) | Interaction directe avec l'API Stripe pour créer/tester les webhooks, produits, sessions |
-| **MCP Sentry** | Si monitoring d'erreurs souhaité en production |
+| MCP / Plugin                                            | Ce qu'il apporte                                                                         |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Context7** (actif)                                    | Doc à jour de Next.js, Payload, Tailwind, Stripe, etc. — évite les API dépréciées        |
+| **@anthropic/claude-code-prettier** ou **Biome plugin** | Format automatique à chaque écriture de fichier                                          |
+| **MCP Playwright** (`@anthropic/mcp-playwright`)        | Test visuel des pages rendues — vérification du rendu sans quitter le terminal           |
+| **MCP Stripe** (officiel Stripe)                        | Interaction directe avec l'API Stripe pour créer/tester les webhooks, produits, sessions |
+| **MCP Sentry**                                          | Si monitoring d'erreurs souhaité en production                                           |
 
 > **À valider** : souhaites-tu que j'active des MCPs supplémentaires avant de démarrer, ou on avance avec Context7 + Figma + Atlassian déjà connectés ?
 
@@ -562,17 +574,17 @@ src/messages/
 
 ### Templates à créer
 
-| Email | Déclencheur | Destinataire |
-|---|---|---|
-| Confirmation de commande | Après paiement Stripe réussi | Client |
-| Changement de statut | Modification statut dans Payload | Client |
-| Expédition + n° suivi | Ajout tracking number | Client |
-| Prête pour retrait | Statut → "ready" (click & collect) | Client |
-| Nouvelle commande | Après paiement réussi | Admin/gérant |
-| Message de contact | Soumission formulaire contact | Admin/gérant |
-| Confirmation contact | Soumission formulaire contact | Client |
-| Bienvenue | Création de compte | Client |
-| Inscription newsletter | Ajout à la liste | Abonné |
+| Email                    | Déclencheur                        | Destinataire |
+| ------------------------ | ---------------------------------- | ------------ |
+| Confirmation de commande | Après paiement Stripe réussi       | Client       |
+| Changement de statut     | Modification statut dans Payload   | Client       |
+| Expédition + n° suivi    | Ajout tracking number              | Client       |
+| Prête pour retrait       | Statut → "ready" (click & collect) | Client       |
+| Nouvelle commande        | Après paiement réussi              | Admin/gérant |
+| Message de contact       | Soumission formulaire contact      | Admin/gérant |
+| Confirmation contact     | Soumission formulaire contact      | Client       |
+| Bienvenue                | Création de compte                 | Client       |
+| Inscription newsletter   | Ajout à la liste                   | Abonné       |
 
 ---
 
@@ -597,20 +609,20 @@ Ambiance **nostalgique, artisanale et chaleureuse**, évoquant la chaleur d'une 
 
 Palette volontairement **neutre et chaude**, centrée sur les tons crème, marron et cuivre. Pas de couleurs vives — l'accent vient des photos produits qui ressortent sur les fonds doux.
 
-| Rôle | Couleur | Hex | Évocation |
-|---|---|---|---|
-| Fond principal | Crème lin | `#FAF3E8` | Nappe ancienne, mur crépi |
-| Fond secondaire | Sable chaud | `#EDE0CC` | Pierre de Carcassonne |
-| Fond tertiaire | Beige rosé | `#E8D5C0` | Terre cuite claire |
-| Primaire | Marron chaud | `#6B3A2A` | Bois de chêne, cacao |
-| Primaire hover | Marron foncé | `#4A2518` | Chocolat noir |
-| Accent | Cuivre | `#B87333` | Casserole en cuivre, miel |
-| Accent clair | Cuivre doré | `#D4956A` | Cuivre patiné |
-| Texte principal | Brun profond | `#2C1810` | Encre sépia |
-| Texte secondaire | Brun grisé | `#6B5E54` | Pierre vieillie |
-| Bordures/séparateurs | Beige foncé | `#D1C4B2` | Lin naturel |
-| Succès (stock) | Vert sauge | `#7A8B6F` | Olive, herbes séchées |
-| Erreur/promo | Terracotta | `#A0522D` | Terre cuite, brique |
+| Rôle                 | Couleur      | Hex       | Évocation                 |
+| -------------------- | ------------ | --------- | ------------------------- |
+| Fond principal       | Crème lin    | `#FAF3E8` | Nappe ancienne, mur crépi |
+| Fond secondaire      | Sable chaud  | `#EDE0CC` | Pierre de Carcassonne     |
+| Fond tertiaire       | Beige rosé   | `#E8D5C0` | Terre cuite claire        |
+| Primaire             | Marron chaud | `#6B3A2A` | Bois de chêne, cacao      |
+| Primaire hover       | Marron foncé | `#4A2518` | Chocolat noir             |
+| Accent               | Cuivre       | `#B87333` | Casserole en cuivre, miel |
+| Accent clair         | Cuivre doré  | `#D4956A` | Cuivre patiné             |
+| Texte principal      | Brun profond | `#2C1810` | Encre sépia               |
+| Texte secondaire     | Brun grisé   | `#6B5E54` | Pierre vieillie           |
+| Bordures/séparateurs | Beige foncé  | `#D1C4B2` | Lin naturel               |
+| Succès (stock)       | Vert sauge   | `#7A8B6F` | Olive, herbes séchées     |
+| Erreur/promo         | Terracotta   | `#A0522D` | Terre cuite, brique       |
 
 ### Typographies (Google Fonts)
 
@@ -629,6 +641,7 @@ Le design est guidé par des **références visuelles concrètes**, pas par gén
 5. **Validation humaine** : chaque page est soumise au développeur avant de passer à la suivante.
 
 **Sites de référence :**
+
 - [Le Comptoir de Mathilde](https://www.lecomptoirdemathilde.com/) — ambiance générale, épicerie fine
 - [Confiserie du Tech](https://confiseriedutech.com/) — structure e-commerce similaire
 - (à compléter par le développeur dans le moodboard Figma)
@@ -729,6 +742,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : Payload admin accessible sur `/admin`, base connectée
 
 **Prérequis — Infos à fournir :**
+
 - `DATABASE_URI` — chaîne de connexion Neon PostgreSQL
 - `PAYLOAD_SECRET` — clé secrète Payload (ou génération d'une valeur par défaut)
 - `BLOB_READ_WRITE_TOKEN` — token Vercel Blob Storage
@@ -743,6 +757,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : CRUD fonctionnel dans Payload admin
 
 **Prérequis — Infos à fournir :**
+
 - Aucun. Validation du schéma avant insertion des données de test.
 
 ### Étape 3 — Recherche produits et visuels
@@ -753,6 +768,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : liste validée + outil choisi avant génération
 
 **Prérequis — Infos à fournir :**
+
 - Validation de la liste de spécialités
 - Choix de l'outil de génération visuelle
 - Style visuel souhaité
@@ -765,6 +781,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : navigation entre les langues fonctionnelle
 
 **Prérequis — Infos à fournir :**
+
 - Aucun — configuration purement locale.
 
 ### Étape 5 — Layout et navigation
@@ -776,6 +793,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : layout responsive et cohérent sur mobile/desktop
 
 **Prérequis — Infos à fournir :**
+
 - Assets à intégrer (logo, images, favicons) — sinon placeholders
 - Confirmation de la palette de couleurs et typographies, ou ajustements
 
@@ -787,6 +805,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : navigation catalogue fluide, panier fonctionnel
 
 **Prérequis — Infos à fournir :**
+
 - Aucun — repose sur les collections CMS déjà en place.
 
 ### Étape 7 — Commande et paiement
@@ -798,6 +817,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : commande complète de bout en bout (test mode Stripe)
 
 **Prérequis — Infos à fournir :**
+
 - `STRIPE_SECRET_KEY` — clé secrète Stripe (mode test)
 - `STRIPE_WEBHOOK_SECRET` — secret du webhook Stripe
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` — clé publique Stripe
@@ -812,6 +832,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : favicon visible dans l'onglet navigateur, Apple Touch Icon correct sur iOS, Favicon Checker de RealFaviconGenerator au vert
 
 **Prérequis — Infos à fournir :**
+
 - Logo source en haute résolution (SVG ou PNG 512x512 minimum)
 
 ### Étape 9 — Emails
@@ -822,6 +843,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : emails reçus à chaque étape clé
 
 **Prérequis — Infos à fournir :**
+
 - `RESEND_API_KEY` — clé API Resend
 - Adresse email d'expédition (ex: `contact@saveurs-aude.fr`) — doit être vérifiée dans Resend
 - Adresse email du gérant/admin pour recevoir les notifications
@@ -834,6 +856,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : parcours complet invité vs. connecté
 
 **Prérequis — Infos à fournir :**
+
 - Aucun — utilise l'auth intégrée Payload.
 
 ### Étape 11 — Contenu éditorial
@@ -845,6 +868,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : contenu créé dans Payload affiché correctement
 
 **Prérequis — Infos à fournir :**
+
 - Aucun. Choix entre contenu de démo réaliste ou placeholders.
 
 ### Étape 12 — SEO et conformité
@@ -857,6 +881,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : audit Lighthouse SEO > 90, Rich Results Test Google
 
 **Prérequis — Infos à fournir :**
+
 - `NEXT_PUBLIC_SITE_URL` — URL de production du site (ex: `https://saveurs-aude.fr`)
 - ID Vercel Analytics (ou récupération automatique via `@vercel/analytics`)
 
@@ -868,6 +893,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : modification dans Payload reflétée côté front
 
 **Prérequis — Infos à fournir :**
+
 - Aucun — configuration éditable depuis Payload admin.
 
 ### Étape 14 — Newsletter et finitions
@@ -880,6 +906,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : test complet du site sur mobile et desktop
 
 **Prérequis — Infos à fournir :**
+
 - Aucun — Resend déjà configuré à l'étape 9.
 
 ### Étape 15 — Déploiement production
@@ -891,6 +918,7 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 - **Vérification** : site live et fonctionnel
 
 **Prérequis — Infos à fournir :**
+
 - Nom de domaine custom (si applicable)
 - Confirmation que toutes les variables d'environnement sont configurées dans Vercel Dashboard
 - Accès au projet Vercel (ou liste des env vars à configurer manuellement)
@@ -899,13 +927,13 @@ L'implémentation se fait **étape par étape** pour valider chaque brique avant
 
 ## Résumé des étapes nécessitant des infos
 
-| Étape | Infos requises |
-|---|---|
-| 1 — Fondations | Connexion BDD Neon, Blob Storage token, config GitHub |
-| 3 — Produits/visuels | Validation liste spécialités, choix outil visuels |
-| 5 — Layout | Assets visuels (logo, favicon) ou placeholders |
-| 7 — Paiement | Clés Stripe (test mode) |
-| 8 — Branding assets | Logo source haute résolution (SVG ou PNG 512x512+) |
-| 9 — Emails | Clé Resend, emails expéditeur/admin |
-| 12 — SEO | URL de production |
-| 15 — Déploiement | Domaine, variables Vercel |
+| Étape                | Infos requises                                        |
+| -------------------- | ----------------------------------------------------- |
+| 1 — Fondations       | Connexion BDD Neon, Blob Storage token, config GitHub |
+| 3 — Produits/visuels | Validation liste spécialités, choix outil visuels     |
+| 5 — Layout           | Assets visuels (logo, favicon) ou placeholders        |
+| 7 — Paiement         | Clés Stripe (test mode)                               |
+| 8 — Branding assets  | Logo source haute résolution (SVG ou PNG 512x512+)    |
+| 9 — Emails           | Clé Resend, emails expéditeur/admin                   |
+| 12 — SEO             | URL de production                                     |
+| 15 — Déploiement     | Domaine, variables Vercel                             |

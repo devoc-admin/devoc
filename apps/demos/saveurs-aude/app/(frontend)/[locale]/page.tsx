@@ -370,8 +370,8 @@ function CategoryImage({ category }: { category: Partial<Category> }) {
   const { image } = category;
   if (!image || typeof image === "number") return null;
 
-  const imageUrl = image?.url;
-  const imageAlt = image?.alt || category.title;
+  const imageUrl = image.url;
+  const imageAlt = image.alt || category.title;
   const { slug } = category;
   if (!(imageUrl && imageAlt && slug)) return null;
 

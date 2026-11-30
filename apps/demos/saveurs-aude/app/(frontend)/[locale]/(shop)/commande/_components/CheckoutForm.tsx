@@ -10,7 +10,8 @@ import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
 import { createCheckoutSession } from "@/lib/checkout-actions";
 import { formatPrice } from "@/lib/format";
-import { calculateShipping, type ShippingConfig } from "@/lib/shipping";
+import type { ShippingConfig } from "@/lib/shipping";
+import { calculateShipping } from "@/lib/shipping";
 import { cn } from "@/lib/utils";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;

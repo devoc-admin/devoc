@@ -17,10 +17,10 @@ Les requêtes propres à une app restent dans l'app. N'ajoutez ici que ce qui es
 
 `DATABASE_URL` doit être renseignée dans `packages/data/.env.local` (chargé par `.envrc`).
 
-| Script | Description |
-|--------|-------------|
-| `bun run db:generate` | Génère une migration dans `drizzle/` à partir du schéma |
-| `bun run db:migrate` / `db:deploy` | Applique les migrations (`db:deploy` est utilisé par `migrate.yml`) |
-| `bun run db:push` / `db:pull` / `db:studio` | Drizzle Kit |
+| Script                                      | Description                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------- |
+| `bun run db:generate`                       | Génère une migration dans `drizzle/` à partir du schéma             |
+| `bun run db:migrate` / `db:deploy`          | Applique les migrations (`db:deploy` est utilisé par `migrate.yml`) |
+| `bun run db:push` / `db:pull` / `db:studio` | Drizzle Kit                                                         |
 
 La base est partagée et chaque app est déployée indépendamment par Vercel : une migration doit rester compatible avec le code en production de **toutes** les apps (expand puis contract).

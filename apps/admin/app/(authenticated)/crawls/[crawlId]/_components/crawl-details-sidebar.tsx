@@ -7,10 +7,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PageCategory } from "../crawl-details-actions";
-import {
-  type HttpStatusRange,
-  useCrawlDetailsContext,
-} from "../crawl-details-context";
+import type { HttpStatusRange } from "../crawl-details-context";
+import { useCrawlDetailsContext } from "../crawl-details-context";
 
 const CATEGORY_LABELS: Record<PageCategory, string> = {
   accessibility: "Accessibilité",

@@ -8,7 +8,8 @@
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { type Browser, chromium } from "playwright";
+import type { Browser } from "playwright";
+import { chromium } from "playwright";
 
 interface Target {
   output: string;

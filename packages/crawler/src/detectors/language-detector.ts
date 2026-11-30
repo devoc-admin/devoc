@@ -88,9 +88,11 @@ export async function detectLanguages({
         for (const link of allLinks) {
           const href = link.getAttribute("href") ?? "";
           // Match patterns like /fr/, /en/, ?lang=fr, etc.
-          const langMatch = href.match(/\/([a-z]{2})\/|[?&]lang=([a-z]{2})/i);
+          const langMatch = href.match(
+            /\/(?<path>[a-z]{2})\/|[?&]lang=(?<query>[a-z]{2})/iu
+          );
           if (langMatch) {
-            const langCode = langMatch[1] ?? langMatch[2];
+            const langCode = langMatch.groups?.path ?? langMatch.groups?.query;
             if (langCode) {
               addLanguage(langCode);
             }
@@ -101,15 +103,16 @@ export async function detectLanguages({
 
     // 4. Look for links with common language path patterns
     const allPageLinks = document.querySelectorAll('a[href^="/"]');
-    const languagePathPattern = /^\/([a-z]{2})(?:\/|$)/i;
+    const languagePathPattern = /^\/(?<code>[a-z]{2})(?:\/|$)/iu;
     const foundPathLanguages = new Set<string>();
 
     for (const link of allPageLinks) {
       const href = link.getAttribute("href");
       if (href) {
         const match = href.match(languagePathPattern);
-        if (match?.[1]) {
-          foundPathLanguages.add(match[1].toLowerCase());
+        const code = match?.groups?.code;
+        if (code) {
+          foundPathLanguages.add(code.toLowerCase());
         }
       }
     }

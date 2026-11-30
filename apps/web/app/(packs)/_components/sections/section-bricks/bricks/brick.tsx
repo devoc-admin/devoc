@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, CheckIcon, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Brick({

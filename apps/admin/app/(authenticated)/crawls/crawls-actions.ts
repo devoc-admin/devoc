@@ -2,15 +2,12 @@
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { db } from "@dev-oc/data/db";
-import {
-  type Crawl,
-  crawl,
-  crawledPage,
-  prospect,
-} from "@dev-oc/data/db/schema";
+import type { Crawl } from "@dev-oc/data/db/schema";
+import { crawl, crawledPage, prospect } from "@dev-oc/data/db/schema";
 import { del, list } from "@vercel/blob";
 import { and, asc, desc, eq, isNotNull } from "drizzle-orm";
-import { type ActionResult, getErrorMessage } from "@/lib/api";
+import type { ActionResult } from "@/lib/api";
+import { getErrorMessage } from "@/lib/api";
 import { inngest } from "@/lib/inngest/client";
 
 // --------------------------------------

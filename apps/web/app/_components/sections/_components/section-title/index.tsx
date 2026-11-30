@@ -1,7 +1,7 @@
 "use client";
 
+import type { MotionStyle } from "motion/react";
 import {
-  type MotionStyle,
   motion,
   useMotionTemplate,
   useReducedMotion,
