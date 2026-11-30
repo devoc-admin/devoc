@@ -6,6 +6,7 @@ import {
   Html,
   Img,
   Link,
+  Heading,
   Preview,
   pixelBasedPreset,
   Row,
@@ -26,15 +27,16 @@ const MunicipalitySecurityEmail = () => (
         <Container className="mx-auto max-w-[600px] bg-white font-sans">
           <Adornments />
           <Spacer height={16} />
-          <Hero />
           <Spacer height={42} />
           <PourFaireFaceACetteRecrudescence />
-          <Spacer height={72} />
+          <Spacer height={36} />
           <NousAvonsAinsiCree />
           <Spacer height={22} />
           <ComputeYourScore />
-          <Spacer height={84} />
+          <Spacer height={36} />
           <VousTrouverezEgalement />
+          <Spacer height={72} />
+          <DevOcPresentation />
         </Container>
       </Body>
     </CustomTailwind>
@@ -71,44 +73,27 @@ function Adornments() {
   );
 }
 
-// 🦸‍♂️ =============================================
-const testUrl = "#";
-
-function Hero() {
-  return (
-    <Link href={testUrl}>
-      <Img
-        alt="Votre commune est-elle bien protégée ? Chaque année, des centaines de communes sont victimes d'actes de cybermalveillance (rapport ANSSI 2026), menant à des interruptions de service ou au vol et à la destruction de données sensibles. Faites le test."
-        className="bg-brand block h-auto w-full font-bold text-white"
-        height={293}
-        src={`${assetsUrl}/hero-v1.png`}
-        width={600}
-      />
-    </Link>
-  );
-}
-
 // 🔠 =============================================
 function PourFaireFaceACetteRecrudescence() {
   return (
     <Section>
       <Row>
-        {/* Spacing as cell padding: Outlook ignores margin/padding on tables */}
-        <Column className="w-[103px] pl-6 align-middle">
+        <Column align="center" className="px-6 pb-16 text-center align-middle">
+          <Text className="m-0 text-left text-xl leading-6 font-medium">
+            Pour faire face à cette recrudescence, le collectif Dev’Oc mène des
+            actions de prévention et d’éducation numérique{" "}
+            <span className="font-bold">auprès des équipes municipales</span>
+          </Text>
+        </Column>
+      </Row>
+      <Row>
+        <Column align="center" className="text-center align-middle">
           <Img
             alt=""
-            className="block"
-            height={120}
+            className="mx-auto block w-[30%] max-w-[90px]"
             src={`${assetsUrl}/shield.png`}
-            width={103}
+            width={80}
           />
-        </Column>
-        <Column className="pr-6 pl-8 align-middle">
-          <Text className="m-0 text-xl leading-6 font-medium">
-            Pour faire face à cette recrudescence, le collectif Dev’Oc mène des
-            actions de prévention et d’éducation numérique auprès des équipes
-            municipales
-          </Text>
         </Column>
       </Row>
     </Section>
@@ -118,10 +103,10 @@ function PourFaireFaceACetteRecrudescence() {
 // 🔠 =============================================
 function NousAvonsAinsiCree() {
   return (
-    <Text className="mx-auto max-w-[35ch] text-center text-xl leading-6 font-medium">
-      Nous avons ainsi créé un <span className="font-bold">test gratuit</span>{" "}
-      et en ligne pour identifier les points à améliorer dans votre stratégie
-      numérique
+    <Text className="mx-auto max-w-[35ch] px-6 text-center text-xl leading-6 font-medium">
+      Nous avons ainsi créé un{" "}
+      <span className="font-bold">test gratuit et en ligne</span> pour
+      identifier les points à améliorer dans votre stratégie numérique
     </Text>
   );
 }
@@ -130,11 +115,11 @@ function NousAvonsAinsiCree() {
 function ComputeYourScore() {
   return (
     <Link
-      className="bg-brand font-display mx-auto block w-fit cursor-pointer rounded-full px-8 py-0.5 text-white"
+      className="bg-brand font-display mx-auto block w-fit max-w-[75%] cursor-pointer rounded-full px-6 py-0.5 text-white"
       href="#"
       target="_blank"
     >
-      <Text className="mx-auto max-w-[35ch] text-center text-2xl font-bold font-medium">
+      <Text className="mx-auto max-w-[35ch] text-center text-2xl leading-[110%]! font-bold font-medium text-wrap">
         Calculer votre score
       </Text>
     </Link>
@@ -146,26 +131,100 @@ function VousTrouverezEgalement() {
   return (
     <Section>
       <Row>
-        {/* Spacing as cell padding: Outlook ignores margin/padding on tables */}
-        <Column className="pr-6 pl-8 align-middle">
+        <Column align="center" className="px-6 pb-8 text-center align-middle">
           <Text className="m-0 text-xl leading-6 font-medium">
             Vous y trouverez également des conseils pour adopter les bons
             réflexes et apprendre à réagir en cas de cyberattaque
           </Text>
         </Column>
-        <Column className="w-[128px] pl-6 align-middle">
+      </Row>
+      <Row>
+        <Column align="center" className="text-center align-middle">
           <Img
             alt=""
-            className="block"
-            height={120}
+            className="mx-auto block w-[35%] max-w-[110px]"
             src={`${assetsUrl}/hand.png`}
-            width={128}
+            width={100}
           />
         </Column>
       </Row>
     </Section>
   );
 }
+
+// 🌼 =============================================
+function DevOcPresentation() {
+  const bg = `${assetsUrl}/dev-oc-background-v1-large.png`;
+  return (
+    <table cellPadding={0} cellSpacing={0} role="presentation" width="100%">
+      <tbody>
+        <tr>
+          <td
+            // Show fallback plain brand color instead of a repeated image.
+            {...{ bgcolor: "#FF5709" }}
+            className="px-6 pt-8 pb-24 text-white"
+            style={{
+              backgroundColor: "#FF5709",
+              backgroundImage: `url('${bg}')`,
+              backgroundPosition: "center bottom",
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "cover",
+            }}
+            valign="top"
+          >
+            <DevOcTitle />
+            <Spacer height={24} />
+            <DevOcSubtitle />
+            <Spacer height={32} />
+            <DevOcPortrait />
+            <Spacer height={32} />
+            <VisitOurSiteButton/>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
+// 🆎
+function DevOcTitle() {
+   return  <Heading
+     as="h2"
+     className="font-display m-0 text-[78px] leading-[1.1]"
+     style={{ textShadow: "0 4px 4px rgba(0, 0, 0, 0.25)" }}
+   >
+     Dev'Oc
+   </Heading>
+}
+
+// 🔤
+function DevOcSubtitle() {
+  return   <Text className="m-0 text-lg leading-6 text-white"
+    style={{ textShadow: "0 2px 2px rgba(0, 0, 0, 0.25)" }}>
+    Collectif d’ingénieurs, Dev’Oc mène des actions locales pour conseiller entreprises et collectivités sur leur stratégie numérique et leur permettre de faire face à leurs obligations en matière d’accessibilité et de protection des données.
+  </Text>
+}
+
+// 🖼️
+function DevOcPortrait() {
+  return <Img src={`${assetsUrl}/dev-oc-portrait-v1.png`} className="max-w-full" alt="Photo de groupe de Dev'Oc" />;
+}
+
+// 🆕🔗
+function VisitOurSiteButton() {
+  return (
+    <Link
+      className="bg-white font-display mx-auto block w-fit max-w-[75%] cursor-pointer rounded-full px-6 py-0.5"
+      href="#"
+      target="_blank"
+    >
+      <Text className="mx-auto max-w-[35ch] text-center text-[#FF7711] text-2xl font-light leading-[110%]! text-wrap">
+        Visiter notre site
+      </Text>
+    </Link>
+  );
+}
+
 
 // ↕️ =============================================
 // Vertical space that also works in Outlook desktop (ignores margin on tables)
