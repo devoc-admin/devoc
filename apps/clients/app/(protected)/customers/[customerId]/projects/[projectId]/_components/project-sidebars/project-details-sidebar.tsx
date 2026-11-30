@@ -30,7 +30,13 @@ export async function ProjectDetailsSidebar({
           <DetailsTable project={project} />
         </div>
         <SheetFooter>
-          <SheetClose render={<Button variant="outline">Fermer</Button>} />
+          <SheetClose
+            render={
+              <Button className="bg-white" variant="outline">
+                Fermer
+              </Button>
+            }
+          />
         </SheetFooter>
       </SheetContent>
     </Sheet>
@@ -73,15 +79,15 @@ function DetailsTable({
             <TD_left>Date démarrage</TD_left>
             <TD_right>
               {formatDate(project.createdAt)} (
-              {totalDaysFromNow(project.createdAt)} jours effectués)
+              {formatStartDistance(project.createdAt)})
             </TD_right>
           </TR>
           {project.dueDate && (
             <TR>
               <TD_left>Fin prévue</TD_left>
               <TD_right>
-                {formatDate(project.dueDate)} ({remainingDays(project.dueDate)}{" "}
-                jours restants)
+                {formatDate(project.dueDate)} (
+                {formatDueDistance(project.dueDate)})
               </TD_right>
             </TR>
           )}
@@ -118,18 +124,17 @@ function formatDate(date: string) {
   return dateFormatter.format(new Date(date));
 }
 
-function remainingDays(date: string) {
-  const today = new Date();
-  const dueDate = new Date(date);
-  const diffTime = Math.abs(dueDate.getTime() - today.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  return diffDays;
+function daysFromNow(date: string) {
+  const diffTime = new Date(date).getTime() - Date.now();
+  return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 }
 
-function totalDaysFromNow(date: string) {
-  const today = new Date();
-  const endDate = new Date(date);
-  const diffTime = Math.abs(endDate.getTime() - today.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  return diffDays;
+function formatStartDistance(date: string) {
+  const days = daysFromNow(date);
+  return days > 0 ? `démarre dans ${days} jours` : `${-days} jours effectués`;
+}
+
+function formatDueDistance(date: string) {
+  const days = daysFromNow(date);
+  return days >= 0 ? `${days} jours restants` : `terminé il y a ${-days} jours`;
 }

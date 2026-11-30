@@ -6,6 +6,7 @@
     "./db": "./src/db/index.ts",
     "./db/schema": "./src/db/schema/index.ts",
     "./customers": "./src/customers/queries.ts",
+    "./experts": "./src/experts/queries.ts",
     "./projects": "./src/projects/queries.ts",
     "./projects/mutations": "./src/projects/mutations.ts",
     "./users": "./src/users/queries.ts"
