@@ -12,12 +12,12 @@
       "react": {
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "@types/react": "^19.3.0",
+        "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0"
       },
       "next": {
         "next": "16.4.6",
-        "@types/node": "^26.6.6"
+        "@types/node": "^26.6.11"
       },
       "tailwind": {
         "tailwindcss": "^4.3.5",
@@ -27,9 +27,9 @@
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "geist": "^1.9.2",
-        "tailwind-merge": "^3.7.0",
+        "tailwind-merge": "^3.7.1",
         "motion": "^14.14.0",
-        "lucide-react": "^1.74.0",
+        "lucide-react": "^1.84.0",
         "@radix-ui/react-dialog": "^1.3.1",
         "@radix-ui/react-select": "^2.4.1",
         "@radix-ui/react-tooltip": "^1.4.1",
@@ -37,24 +37,24 @@
       },
       "tooling": {
         "typescript": "^7.0.2",
-        "@types/bun": "1.4.4"
+        "@types/bun": "1.4.5"
       },
       "testing": {
         "playwright": "^1.65.1"
       },
       "email": {
         "@react-email/components": "^1.0.12",
-        "resend": "^6.38.1"
+        "resend": "^6.41.0"
       },
       "forms": {
-        "@tanstack/react-form": "^1.33.5",
+        "@tanstack/react-form": "^1.33.6",
         "nuqs": "^2.10.3",
         "zod": "^4.4.3"
       },
       "crawler": {
         "@vercel/blob": "^2.9.0",
         "wapalyzer": "^6.10.65",
-        "sharp": "^0.35.5"
+        "sharp": "^0.35.6"
       },
       "vercel": {
         "@vercel/analytics": "^2.0.1"
@@ -62,7 +62,7 @@
       "db": {
         "drizzle-orm": "^0.45.4",
         "drizzle-kit": "^0.31.11",
-        "@neondatabase/serverless": "^1.2.1"
+        "@neondatabase/serverless": "^1.2.2"
       }
     }
   },
@@ -70,15 +70,15 @@
     "update": "bun update --recursive --latest --interactive"
   },
   "devDependencies": {
-    "@biomejs/biome": "~2.6.8",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@types/node": "^26.6.6",
-    "knip": "^6.45.1",
-    "lefthook": "^2.2.2",
-    "turbo": "^2.11.12",
+    "@biomejs/biome": "~2.6.9",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^26.6.11",
+    "knip": "^6.49.0",
+    "lefthook": "^2.2.4",
+    "turbo": "^2.11.13",
     "typescript": "^7.0.2",
-    "ultracite": "^8.2.1"
+    "ultracite": "^8.3.2"
   },
   "packageManager": "bun@1.3.14"
 }
