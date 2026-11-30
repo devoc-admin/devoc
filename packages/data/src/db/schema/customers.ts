@@ -12,7 +12,7 @@ import {
 
 export const customers = pgTable("customers", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  name: text().notNull(),
+  name: text("name").notNull(),
   createdAt: timestamp({ mode: "string", withTimezone: true })
     .defaultNow()
     .notNull(),
@@ -30,7 +30,7 @@ export const projects = pgTable(
   {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
     customerId: integer("customer_id").notNull(),
-    name: text().notNull(),
+    name: text("name").notNull(),
     dueDate: timestamp({ mode: "string", withTimezone: true }),
     githubUrl: text("github_url"),
     createdAt: timestamp({ mode: "string", withTimezone: true })
@@ -55,16 +55,7 @@ export const projects = pgTable(
   ]
 );
 
-// customers -> projects lives in customersRelations (auth.ts): one relations() per table
-export const projectsRelations = relations(projects, ({ one, many }) => ({
-  customer: one(customers, {
-    fields: [projects.customerId],
-    references: [customers.id],
-  }),
-  links: many(links),
-  steps: many(projectSteps),
-}));
-
+// projectsRelations lives in experts.ts: it needs expertsToProjects, and importing it here would create an import cycle
 export type Project = typeof projects.$inferSelect;
 export type NewProject = typeof projects.$inferInsert;
 
@@ -73,8 +64,8 @@ export const links = pgTable(
   {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
     projectId: integer("project_id").notNull(),
-    name: text().notNull(),
-    url: text().notNull(),
+    name: text("name").notNull(),
+    url: text("url").notNull(),
     createdAt: timestamp({ mode: "string", withTimezone: true })
       .defaultNow()
       .notNull(),

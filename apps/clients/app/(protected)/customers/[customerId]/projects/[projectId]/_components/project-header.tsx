@@ -1,33 +1,33 @@
 /** biome-ignore-all lint/style/noNestedTernary: exception */
 import type { Project } from "@dev-oc/data/db/schema";
 import { IconBrandGithubFilled as GithubIcon } from "@tabler/icons-react";
-import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
+import { getExperts } from "@/lib/experts";
 import { getProject } from "@/lib/projects";
-import { ProjectDetailsSidebar } from "./project-details-sidebar";
+import { ProjectExperts } from "./project-experts";
+import { ProjectLogo } from "./project-logo";
+import { ProjectDetailsSidebar } from "./project-sidebars/project-details-sidebar";
+import { ProjectTitle } from "./project-title";
 
-export async function ProjectHeader({
-  customerId,
-  projectId,
-}: {
-  customerId: string;
-  projectId: string;
-}) {
+export async function ProjectHeader({ customerId, projectId }: Props) {
+  // 📦
   const {
-    project: { name: projectName, githubUrl, dueDate, createdAt },
+    project,
+    project: { githubUrl },
   } = await getProject(customerId, projectId);
 
+  // 👨‍🔧
+  const { experts } = await getExperts(customerId, projectId);
+
   return (
-    <div className="flex items-center gap-x-6 border-b pb-6">
+    <div className="flex items-start gap-x-6 border-b pb-6">
+      {/* 🖼️ */}
       <ProjectLogo customerId={customerId} projectId={projectId} />
-      <div className="space-y-1.5">
-        <ProjectTitle
-          createdAt={createdAt}
-          dueDate={dueDate}
-          projectName={projectName}
-        />
+      {/* 🔠 */}
+      <ContentContainer>
+        <ProjectTitle project={project} />
         <GithubLink url={githubUrl} />
-      </div>
+        <ProjectExperts experts={experts} />
+      </ContentContainer>
       {/* 📝 */}
       <div className="ml-auto self-start">
         <ProjectDetailsSidebar projectId={projectId} />
@@ -36,65 +36,17 @@ export async function ProjectHeader({
   );
 }
 
-// 🖼️
-function ProjectLogo({
-  customerId,
-  projectId,
-}: {
+interface Props {
   customerId: string;
   projectId: string;
-}) {
-  const imageSrc = `/api/customers/${customerId}/projects/${projectId}/logo`;
-  return (
-    <Image
-      alt=""
-      className="size-16 rounded-sm object-contain"
-      height={64}
-      src={imageSrc}
-      unoptimized
-      width={64}
-    />
-  );
 }
 
-// 🆎
-function ProjectTitle({
-  projectName,
-  dueDate,
-  createdAt,
-}: {
-  projectName: string;
-  dueDate: string | null;
-  createdAt: string;
-}) {
-  const isInProgress =
-    createdAt && dueDate
-      ? new Date(dueDate) > new Date(createdAt) ||
-        new Date() > new Date(createdAt)
-      : false;
-
-  const isFinished = dueDate ? new Date(dueDate) < new Date() : false;
-  const isUpcoming = createdAt ? new Date(createdAt) > new Date() : false;
-
-  return (
-    <div className="flex items-center gap-x-4">
-      <h1 className="text-2xl font-medium">{projectName}</h1>
-      {isInProgress && <Badge className="mt-1">En cours</Badge>}
-      {isFinished && (
-        <Badge className="mt-1" variant="secondary">
-          Terminé
-        </Badge>
-      )}
-      {isUpcoming && (
-        <Badge className="mt-1" variant="secondary">
-          À venir
-        </Badge>
-      )}
-    </div>
-  );
+// 📦🔠 ================================
+function ContentContainer({ children }: { children: React.ReactNode }) {
+  return <div className="space-y-1.5">{children}</div>;
 }
 
-// 🔗
+// 🔗 ================================
 const newLocal = /^https?:\/\/github\.com\//u;
 export function GithubLink({ url }: { url: Project["githubUrl"] }) {
   if (url === "" || url === null) return null;

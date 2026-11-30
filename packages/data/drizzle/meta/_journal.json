@@ -155,6 +155,20 @@
       "when": 1793909705991,
       "tag": "0021_superb_lila_cheney",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796062457880,
+      "tag": "0022_legal_fat_cobra",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796062651216,
+      "tag": "0023_bizarre_omega_red",
+      "breakpoints": true
     }
   ]
 }
