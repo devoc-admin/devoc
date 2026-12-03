@@ -86,7 +86,7 @@ function RightMarker() {
   return (
     <div
       className={cn(
-        "bg-orange-red absolute top-0 -left-full h-10 w-4.25",
+        "bg-orange-red absolute top-0 right-full h-10 w-4.25",
         "motion-reduce:hidden",
         s.marker
       )}
