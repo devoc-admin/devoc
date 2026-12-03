@@ -64,50 +64,41 @@ function LiberteEtAudace() {
 // 🖼️ ============================================
 function VineyardImage() {
   return (
-    <Image
-      alt=""
-      className={cn("absolute", "h-full w-1/2", "object-cover")}
-      height={600}
-      src={Vineyard}
-      // style={{
-      //   clipPath: "polygon(100% 100%, 0 0, 0 100%)",
-      // }}
-      width={1000}
-    />
+    <div className="absolute h-full w-1/2">
+      <Image
+        alt=""
+        className="h-full object-cover"
+        height={600}
+        src={Vineyard}
+        width={1000}
+      />
+      <div
+        className="absolute inset-0 backdrop-blur-md"
+        style={{
+          maskImage: "linear-gradient(to right, transparent 60%, black 100%)",
+        }}
+      />
+    </div>
   );
 }
 
-// function CentralImage() {
-//   return (
-//     <div
-//       className={cn("absolute z-10 size-full")}
-//       style={{
-//         clipPath: "polygon(100% 0, 0 0, 50% 100%)",
-//       }}
-//     >
-//       <Image
-//         alt=""
-//         className="h-full w-full object-cover"
-//         height={600}
-//         src={Cagnolhes}
-//         width={1000}
-//       />
-//     </div>
-//   );
-// }
-
 function BalImage() {
   return (
-    <Image
-      alt=""
-      className={cn("absolute right-0", "h-full w-1/2", "object-cover")}
-      height={600}
-      src={Bal}
-      // style={{
-      //   clipPath: "polygon(100% 0, 0% 100%, 100% 100%)",
-      // }}
-      width={1000}
-    />
+    <div className="absolute right-0 h-full w-1/2">
+      <Image
+        alt=""
+        className="h-full object-cover"
+        height={600}
+        src={Bal}
+        width={1000}
+      />
+      <div
+        className="absolute inset-0 backdrop-blur-md"
+        style={{
+          maskImage: "linear-gradient(to left, transparent 60%, black 100%)",
+        }}
+      />
+    </div>
   );
 }
 
