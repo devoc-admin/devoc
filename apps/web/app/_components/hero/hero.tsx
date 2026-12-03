@@ -78,7 +78,7 @@ function BottomContainer({ children }: { children: React.ReactNode }) {
         "flex-col lg:flex-row",
         "justify-between",
         "mt-12 lg:mt-14 xl:mt-16 2xl:mt-18",
-        "xs:gap-8 gap-10 md:gap-12"
+        "xs:gap-y-8 gap-y-10 md:gap-y-12"
       )}
       position={5}
     >
