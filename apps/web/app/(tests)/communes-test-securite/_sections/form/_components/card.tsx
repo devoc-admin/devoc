@@ -30,7 +30,6 @@ function Container({ children }: { children: React.ReactNode }) {
       className={cn(
         "max-w-175 space-y-12",
         "border-t-orange-red border-t-4",
-        "overflow-hidden",
         "rounded-2xl",
         "px-14 pt-14 pb-8",
         "relative"
@@ -87,19 +86,19 @@ function Radios() {
       defaultValue="comfortable"
     >
       <div className="flex items-start gap-3">
-        <RadioGroupItem className="mt-1" id="r1" value="default" />
+        <RadioGroupItem className="mt-0.5" id="r1" value="default" />
         <Label className="cursor-pointer text-lg leading-[130%]" htmlFor="r1">
           Chaque agent les définit et les gère à sa manière
         </Label>
       </div>
       <div className="flex items-start gap-3">
-        <RadioGroupItem className="mt-1" id="r2" value="comfortable" />
+        <RadioGroupItem className="mt-0.5" id="r2" value="comfortable" />
         <Label className="cursor-pointer text-lg leading-[130%]" htmlFor="r2">
           Vous utilisez un gestionnaire de mots de passe
         </Label>
       </div>
       <div className="flex items-start gap-3">
-        <RadioGroupItem className="mt-1" id="r3" value="compact" />
+        <RadioGroupItem className="mt-0.5" id="r3" value="compact" />
         <Label className="cursor-pointer text-lg leading-[130%]" htmlFor="r3">
           Vous avez une politique globale : diversification et rotation
           régulière des mots de passe, authentification à multiples facteurs,
