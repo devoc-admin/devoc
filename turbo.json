@@ -26,7 +26,14 @@
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "ci": {
-      "dependsOn": ["^ci"]
+      "dependsOn": ["//#ci:root", "check", "typecheck", "build", "test"]
+    },
+    "check": {},
+    "//#ci:root": {
+      "cache": false
+    },
+    "test": {
+      "dependsOn": ["^build"]
     },
     "lint": {
       "dependsOn": ["^lint"]

@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "next build --turbopack",
-    "check": "biome check",
-    "ci": "biome ci",
+    "check": "biome ci",
     "dev": "rm -rf .next && next dev --turbopack -H 0.0.0.0 -p 3002",
     "format": "biome check --write",
     "lint": "bun x ultracite check",

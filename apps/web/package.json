@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "bun scripts/capture-screenshots.ts && next build --turbopack",
-    "ci": "biome ci",
+    "check": "biome ci",
     "dev": "next dev --turbopack -H 0.0.0.0",
     "format": "biome check --write",
     "lint": "bun x ultracite check",

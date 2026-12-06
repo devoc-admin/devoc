@@ -9,7 +9,8 @@
   },
   "module": "src/index.ts",
   "scripts": {
-    "test": "bun test"
+    "check": "biome ci",
+    "test": "bun test --pass-with-no-tests"
   },
   "dependencies": {
     "@dev-oc/utils": "workspace:*",

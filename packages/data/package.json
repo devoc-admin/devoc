@@ -12,6 +12,7 @@
     "./users": "./src/users/queries.ts"
   },
   "scripts": {
+    "check": "biome ci",
     "create-user": "bun run src/scripts/create-user.ts",
     "db:deploy": "bun x --bun drizzle-kit migrate",
     "db:generate": "bun x --bun drizzle-kit generate",
