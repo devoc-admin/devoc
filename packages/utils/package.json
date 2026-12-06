@@ -5,5 +5,8 @@
   "exports": {
     "./url": "./src/url/index.ts",
     "./dates": "./src/dates/index.ts"
+  },
+  "scripts": {
+    "check": "biome ci"
   }
 }

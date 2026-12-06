@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "ci": "biome ci",
+    "check": "biome ci",
     "dev": "email dev",
     "export": "email export",
     "format": "biome check --write",

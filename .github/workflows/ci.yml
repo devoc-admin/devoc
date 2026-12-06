@@ -49,7 +49,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
-      - run: bun x turbo ci --affected
+      - run: bun x turbo check --affected
 
   build:
     name: "Build apps and packages"

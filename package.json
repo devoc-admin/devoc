@@ -67,6 +67,7 @@
     }
   },
   "scripts": {
+    "ci:root": "turbo boundaries && bun install --frozen-lockfile --dry-run",
     "update": "bun update --recursive --latest --interactive"
   },
   "devDependencies": {

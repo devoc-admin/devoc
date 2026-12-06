@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "ci": "biome ci",
+    "check": "biome ci",
     "db:deploy": "payload migrate --force",
     "db:migration:check": "bun run scripts/check-migrations.ts",
     "db:push": "payload db:push",

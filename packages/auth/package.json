@@ -10,6 +10,7 @@
     "./scripts": "./src/scripts.ts"
   },
   "scripts": {
+    "check": "biome ci",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
