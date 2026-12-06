@@ -1,4 +1,4 @@
-import { pageMetadata, SITE_URL } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 import { HeaderWrapper } from "../_components/header-wrapper";
 import { LI } from "../_components/li";
@@ -26,6 +26,9 @@ export default function PolitiqueDeConfidentialitePage() {
         partie intégrante de notre démarche. Cette page décrit ce que nous
         collectons, pourquoi, et comment vous gardez la main.
       </PIntro>
+      <p className="text-foreground-dark/50 text-sm">
+        Dernière mise à jour : 6 décembre 2026
+      </p>
       <ListItems items={items} />
     </>
   );
@@ -37,14 +40,11 @@ const items = [
       <>
         <p>
           Le responsable du traitement des données personnelles collectées sur
-          dev-oc.fr est le collectif{" "}
-          <span className="text-foreground-dark/85">Dev'Oc</span>, basé à
-          Carcassonne (Aude, France). Le site{" "}
-          <a className="text-foreground-dark/85 underline" href={SITE_URL}>
-            dev-oc.fr
-          </a>{" "}
-          est édité par le collectif Dev'Oc, GIE dont les administrateurs sont
-          Clément Dubos et Thibaut Izard.
+          dev-oc.fr est <span className="text-foreground-dark/85">Dev'Oc</span>,
+          groupement d'intérêt économique (GIE) immatriculé au RCS de
+          Carcassonne sous le numéro 132 007 493, dont le siège social est situé
+          462 chemin de Pech-Redon, 11400 Lasbordes (Aude, France). Le GIE est
+          constitué par Clément Dubos et Thibaut Izard.
         </p>
         <p>
           Pour toute question relative au traitement de vos données :{" "}
@@ -54,6 +54,8 @@ const items = [
           >
             contact@dev-oc.fr
           </a>
+          . Dev'Oc n'est pas tenu de désigner un délégué à la protection des
+          données (DPO) et n'en a pas désigné.
         </p>
       </>
     ),
@@ -67,21 +69,24 @@ const items = [
           Nous appliquons le principe de{" "}
           <span className="text-foreground-dark/85">minimisation</span> : seules
           les données strictement nécessaires à la finalité poursuivie sont
-          collectées.
+          collectées. Le site ne comporte aucun formulaire et ne vous demande
+          aucune donnée pour être consulté.
         </p>
         <ul className="space-y-4">
-          <LI label="Formulaire de contact">
-            nom, prénom, adresse email, message — uniquement pour répondre à
-            votre demande.
+          <LI label="Prise de contact">
+            les informations que vous choisissez de nous transmettre lorsque
+            vous nous écrivez, nous appelez ou réservez un rendez-vous (nom,
+            adresse email, téléphone, organisation, contenu de votre demande).
           </LI>
-          <LI label="Mesure d'audience">
-            données techniques anonymisées (type d'appareil, pays, pages
-            visitées) via Vercel Analytics — sans cookie ni identifiant
+          <LI label="Mesure d'audience et de performance">
+            données techniques agrégées (pages visitées, provenance, type
+            d'appareil et de navigateur, pays, temps de chargement) via Vercel
+            Web Analytics et Vercel Speed Insights, sans cookie ni identifiant
             persistant.
           </LI>
           <LI label="Logs techniques">
-            conservés temporairement par notre hébergeur pour la sécurité du
-            service.
+            adresse IP et informations de connexion, conservées temporairement
+            par notre hébergeur pour la sécurité du service.
           </LI>
         </ul>
       </>
@@ -93,14 +98,16 @@ const items = [
     content: (
       <ul className="space-y-4">
         <LI>Répondre aux demandes de contact et établir des devis</LI>
+        <LI>Organiser les rendez-vous que vous réservez</LI>
         <LI>Gérer la relation contractuelle avec nos clients</LI>
         <LI>
-          Analyser de manière agrégée la fréquentation du site pour l'améliorer
+          Analyser de manière agrégée la fréquentation et les performances du
+          site pour l'améliorer
         </LI>
         <LI>Garantir la sécurité et la disponibilité du service</LI>
       </ul>
     ),
-    id: "traitement",
+    id: "finalites",
     title: "Finalités du traitement",
   },
   {
@@ -111,14 +118,23 @@ const items = [
         </p>
         <ul className="space-y-4">
           <LI>
-            <span className="text-foreground-dark/85">Votre consentement</span>{" "}
-            pour les demandes spontanées via formulaire
+            <span className="text-foreground-dark/85">
+              Des mesures précontractuelles
+            </span>{" "}
+            prises à votre demande, lorsque vous nous contactez ou réservez un
+            rendez-vous
           </LI>
           <LI>
             <span className="text-foreground-dark/85">
               L'exécution d'un contrat
             </span>{" "}
-            ou de mesures précontractuelles pour la relation client
+            pour la relation client
+          </LI>
+          <LI>
+            <span className="text-foreground-dark/85">
+              Le respect de nos obligations légales
+            </span>{" "}
+            pour la conservation des pièces comptables et fiscales
           </LI>
           <LI>
             <span className="text-foreground-dark/85">
@@ -128,19 +144,25 @@ const items = [
             services
           </LI>
         </ul>
+        <p>
+          La communication de vos coordonnées n'est pas obligatoire, mais sans
+          elles nous ne pouvons pas répondre à votre demande. Vos données ne
+          font l'objet d'aucune décision automatisée ni d'aucun profilage.
+        </p>
       </>
     ),
-    id: " bases-legales",
+    id: "bases-legales",
     title: "Bases légales",
   },
   {
     content: (
       <ul className="space-y-4">
-        <LI label="Demandes de contact">
-          3 ans à compter du dernier échange, puis suppression automatique
+        <LI label="Demandes de contact sans suite">
+          3 ans à compter du dernier échange, puis suppression
         </LI>
         <LI label="Données contractuelles">
-          10 ans (obligations comptables et fiscales)
+          durée de la relation, puis 10 ans pour les pièces comptables (article
+          L123-22 du Code de commerce)
         </LI>
         <LI label="Données d'audience">
           agrégées dès la collecte, conservées 13 mois maximum
@@ -156,30 +178,50 @@ const items = [
       <>
         <p>
           Vos données ne sont jamais vendues. Elles sont accessibles uniquement
-          aux co-fondateurs de Dev'Oc et, le cas échéant, aux sous-traitants
+          aux membres du GIE Dev'Oc et, le cas échéant, aux sous-traitants
           techniques strictement nécessaires :
         </p>
         <ul className="space-y-4">
           <LI>
-            <span className="text-foreground-dark/85">Vercel</span>{" "}
-            (hébergement, États-Unis — cadre des clauses contractuelles types)
+            <span className="text-foreground-dark/85">Vercel Inc.</span>{" "}
+            (hébergement du site, mesure d'audience et de performance,
+            États-Unis)
           </LI>
           <LI>
-            <span className="text-foreground-dark/85">Resend</span> (envoi
-            d'emails transactionnels, Union européenne)
+            <span className="text-foreground-dark/85">OVHcloud</span>{" "}
+            (hébergement de notre messagerie, France)
+          </LI>
+          <LI>
+            <span className="text-foreground-dark/85">Cal.com</span> (prise de
+            rendez-vous en ligne, États-Unis)
           </LI>
         </ul>
       </>
     ),
-    id: "destinaires",
+    id: "destinataires",
     title: "Destinataires",
+  },
+  {
+    content: (
+      <p>
+        Certains de nos sous-traitants sont établis aux États-Unis. Ces
+        transferts sont encadrés par les garanties prévues au chapitre V du RGPD
+        : la décision d'adéquation de la Commission européenne relative au Data
+        Privacy Framework (UE–États-Unis), auquel Vercel Inc. est certifiée, ou
+        à défaut les clauses contractuelles types adoptées par la Commission
+        européenne.
+      </p>
+    ),
+    id: "transferts",
+    title: "Transferts hors de l'Union européenne",
   },
   {
     content: (
       <>
         <p>
-          Conformément aux articles 15 à 22 du RGPD, vous disposez à tout moment
-          des droits suivants :
+          Conformément aux articles 15 à 22 du RGPD et à la loi Informatique et
+          Libertés du 6 janvier 1978 modifiée, vous disposez à tout moment des
+          droits suivants :
         </p>
         <ul className="space-y-4">
           <LI>
@@ -208,9 +250,9 @@ const items = [
           </LI>
           <LI>
             <span className="text-foreground-dark/85">
-              Retrait du consentement
+              Directives post-mortem
             </span>{" "}
-            à tout moment
+            : définir le sort de vos données après votre décès
           </LI>
         </ul>
         <p>
@@ -221,7 +263,7 @@ const items = [
           >
             contact@dev-oc.fr
           </a>
-          . Nous vous répondons sous 30 jours maximum.
+          . Nous vous répondons dans un délai d'un mois.
         </p>
       </>
     ),
@@ -232,22 +274,21 @@ const items = [
     content: (
       <>
         <p className="text-foreground-dark/60">
-          Le site dev-oc.fr utilise un nombre minimal de cookies, classés par
-          finalité :
+          Le site dev-oc.fr ne dépose aucun cookie de mesure d'audience,
+          publicitaire ou de traçage. Aucun bandeau de consentement n'est donc
+          nécessaire.
         </p>
         <ul className="space-y-4">
-          <LI label="Strictement nécessaire">
-            sécurité, préférences d'affichage. Aucun consentement requis.
+          <LI label="Mesure d'audience">
+            Vercel Web Analytics et Speed Insights fonctionnent sans cookie ni
+            identifiant persistant.
           </LI>
-          <LI label="Mesure d'audience anonyme">
-            via Vercel Analytics, sans dépôt de cookie ni d'identifiant
-            persistant.
+          <LI label="Sécurité">
+            notre hébergeur peut déposer un cookie technique pour protéger le
+            site contre les abus. Strictement nécessaire, il est exempté de
+            consentement.
           </LI>
         </ul>
-        <p className="text-foreground-dark/60">
-          Aucun cookie publicitaire, aucun traceur tiers à des fins commerciales
-          n'est déposé.
-        </p>
       </>
     ),
     id: "cookies-traceurs",
@@ -255,23 +296,11 @@ const items = [
   },
   {
     content: (
-      <p className="text-foreground-dark/60">
-        Les présentes mentions légales sont régies par le droit français. En cas
-        de litige, les juridictions françaises seront seules compétentes,
-        conformément aux règles de compétence territoriale en vigueur.
-      </p>
-    ),
-    id: "droit",
-    title: "Droit applicable & juridiction",
-  },
-  {
-    content: (
       <p>
         Nous mettons en œuvre les mesures techniques et organisationnelles
-        appropriées pour protéger vos données : chiffrement TLS de bout en bout,
-        sauvegardes régulières, accès restreint aux données, hébergement
-        européen quand techniquement possible, et audits de sécurité
-        périodiques.
+        appropriées pour protéger vos données : chiffrement des échanges
+        (HTTPS), accès aux données restreint aux membres du GIE et
+        sous-traitants présentant des garanties suffisantes.
       </p>
     ),
     id: "securite",
@@ -303,11 +332,22 @@ const items = [
   },
   {
     content: (
+      <p className="text-foreground-dark/60">
+        La présente politique de confidentialité est régie par le droit
+        français. En cas de litige, les juridictions françaises seront seules
+        compétentes, conformément aux règles de compétence territoriale en
+        vigueur.
+      </p>
+    ),
+    id: "droit",
+    title: "Droit applicable & juridiction",
+  },
+  {
+    content: (
       <p>
         Cette politique peut être amenée à évoluer pour suivre les évolutions
-        réglementaires et techniques. Toute modification substantielle vous sera
-        signalée par tout moyen approprié, et la date de dernière mise à jour
-        est mentionnée en tête de page.
+        réglementaires et techniques. La date de dernière mise à jour est
+        indiquée en tête de page.
       </p>
     ),
     id: "politique",

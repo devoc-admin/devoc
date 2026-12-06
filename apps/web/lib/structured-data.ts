@@ -47,6 +47,7 @@ export const siteStructuredData = {
       description:
         "Collectif de développeurs en Occitanie : création de sites internet, applications web, accessibilité (RGAA), référencement et automatisation avec l'IA, pour les entreprises et les collectivités.",
       email: MAIL_DEVOC,
+      foundingDate: "2026-11-01",
       founder: founders.map(({ name, sameAs }) => ({
         "@type": "Person",
         name,
@@ -69,11 +70,14 @@ export const siteStructuredData = {
         "UX/UI",
         "Automatisation IA",
       ],
+      legalName: "Dev'Oc",
       logo: `${SITE_URL}/android-chrome-512x512.png`,
       name: "Dev'Oc",
       sameAs: [GOOGLE_BUSINESS_URL],
+      taxID: "132007493",
       telephone: TEL_THIBAUT,
       url: SITE_URL,
+      vatID: "FR09132007493",
     },
     {
       "@id": `${SITE_URL}/#website`,
