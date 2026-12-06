@@ -26,6 +26,9 @@ export default function MentionsLegalesPage() {
         relatives à l'éditeur, à l'hébergeur et aux conditions d'utilisation du
         présent site.
       </PIntro>
+      <p className="text-foreground-dark/50 text-sm">
+        Dernière mise à jour : 6 décembre 2026
+      </p>
       <ListItems items={items} />
     </>
   );
@@ -40,11 +43,19 @@ const items = [
           <a className="text-foreground-dark/85 underline" href={SITE_URL}>
             dev-oc.fr
           </a>{" "}
-          est édité par le collectif Dev'Oc, association de fait composée de
-          Clément Dubos et Thibaut Izard.
+          est édité par Dev'Oc, groupement d'intérêt économique (GIE) constitué
+          par Clément Dubos et Thibaut Izard.
         </p>
         <ul className="space-y-4">
-          <LI label="Adresse">Carcassonne, Aude (11) France</LI>
+          <LI label="Dénomination">Dev'Oc</LI>
+          <LI label="Forme juridique">Groupement d'intérêt économique (GIE)</LI>
+          <LI label="Siège social">
+            462 chemin de Pech-Redon, 11400 Lasbordes, France
+          </LI>
+          <LI label="Immatriculation">132 007 493 RCS Carcassonne</LI>
+          <LI label="SIRET">132 007 493 00019</LI>
+          <LI label="TVA intracommunautaire">FR09132007493</LI>
+          <LI label="Code APE">62.01Z (Programmation informatique)</LI>
           <LI label="Email">
             <a
               className="text-foreground-dark/85 underline"
@@ -84,20 +95,29 @@ const items = [
         <p>
           Le site est hébergé par{" "}
           <span className="text-foreground-dark/85">Vercel Inc.</span>, dont le
-          siège social est situé au 340 S Lemon Ave #4133, Walnut, CA 91789,
+          siège social est situé au 440 N Barranca Ave #4133, Covina, CA 91723,
           États-Unis.
         </p>
-        <span>
-          Site web :{" "}
-          <a
-            className="text-foreground-dark/85"
-            href="https://www.vercel.com"
-            rel="noopener"
-            target="_blank"
-          >
-            vercel.com
-          </a>
-        </span>
+        <ul className="space-y-4">
+          <LI label="Téléphone">
+            <a
+              className="text-foreground-dark/85 underline"
+              href="tel:+15592887060"
+            >
+              +1 559 288 7060
+            </a>
+          </LI>
+          <LI label="Site web">
+            <a
+              className="text-foreground-dark/85 underline"
+              href="https://vercel.com"
+              rel="noopener"
+              target="_blank"
+            >
+              vercel.com
+            </a>
+          </LI>
+        </ul>
       </>
     ),
     id: "hebergement",
@@ -109,14 +129,13 @@ const items = [
         <p>
           L'ensemble des éléments présents sur ce site (textes, images, vidéos,
           marques, logos, identité visuelle, code source, mises en page) est la
-          propriété exclusive du collectif Dev'Oc, sauf mention contraire
-          explicite.
+          propriété exclusive du GIE Dev'Oc, sauf mention contraire explicite.
         </p>
         <p>
           Toute reproduction, représentation, adaptation, traduction ou
           transformation, totale ou partielle, sans l'autorisation écrite
-          préalable du collectif est interdite et constitue un délit de
-          contrefaçon sanctionné par le Code de la propriété intellectuelle.
+          préalable de Dev'Oc est interdite et constitue un délit de contrefaçon
+          sanctionné par le Code de la propriété intellectuelle.
         </p>
       </>
     ),
@@ -138,7 +157,7 @@ const items = [
         à la loi Informatique et Libertés du 6 janvier 1978 modifiée.
       </p>
     ),
-    id: "donnnees-personnelles",
+    id: "donnees-personnelles",
     title: "Données personnelles",
   },
   {
@@ -148,10 +167,16 @@ const items = [
         <a className="text-foreground-dark/85 underline" href={SITE_URL}>
           dev-oc.fr
         </a>{" "}
-        utilise des cookies strictement nécessaires à son fonctionnement ainsi
-        que des outils de mesure d'audience respectueux de la vie privée. Aucun
-        cookie publicitaire ni de tracking tiers n'est déposé sans votre
-        consentement explicite.
+        ne dépose aucun cookie de mesure d'audience, publicitaire ou de traçage.
+        La mesure d'audience est réalisée sans cookie. Le détail figure dans
+        notre{" "}
+        <a
+          className="text-foreground-dark/85 underline"
+          href="/politique-de-confidentialite"
+        >
+          politique de confidentialité
+        </a>
+        .
       </p>
     ),
     id: "cookies",
@@ -161,11 +186,11 @@ const items = [
     content: (
       <>
         <p className="text-foreground-dark/60">
-          Le collectif Dev'Oc s'efforce de fournir des informations aussi
-          précises que possible sur ce site. Toutefois, il ne saurait être tenu
-          responsable des omissions, des inexactitudes et des carences dans la
-          mise à jour du contenu, qu'elles soient de son fait ou du fait des
-          tiers partenaires qui lui fournissent ces informations.
+          Le GIE Dev'Oc s'efforce de fournir des informations aussi précises que
+          possible sur ce site. Toutefois, il ne saurait être tenu responsable
+          des omissions, des inexactitudes et des carences dans la mise à jour
+          du contenu, qu'elles soient de son fait ou du fait des tiers
+          partenaires qui lui fournissent ces informations.
         </p>
         <p className="text-foreground-dark/60">
           L'utilisateur reconnaît utiliser les informations et outils mis à sa
@@ -179,9 +204,9 @@ const items = [
   {
     content: (
       <p className="text-foreground-dark/60">
-        Le site peut contenir des liens vers des sites tiers. Le collectif
-        Dev'Oc n'exerce aucun contrôle sur le contenu de ces sites externes et
-        décline toute responsabilité quant à leur contenu, leur politique de
+        Le site peut contenir des liens vers des sites tiers. Le GIE Dev'Oc
+        n'exerce aucun contrôle sur le contenu de ces sites externes et décline
+        toute responsabilité quant à leur contenu, leur politique de
         confidentialité ou leurs pratiques.
       </p>
     ),

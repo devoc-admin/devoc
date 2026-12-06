@@ -164,7 +164,7 @@ const itemContacts = [
     value: "+33 6 20 23 98 38",
   },
   {
-    href: "tel:+6258889701",
+    href: "tel:+33658889701",
     Icon: PhoneIcon,
     id: "tel-2",
     label: "Téléphone — Clément",
