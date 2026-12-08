@@ -72,7 +72,10 @@ const geistMono = Geist_Mono({
   weight: "variable",
 });
 
+// Next has no fallback metrics for Geist Pixel: skip the adjusted fallback
 const geistPixel = Geist_Pixel({
+  adjustFontFallback: false,
+  fallback: ["monospace"],
   subsets: ["latin"],
   variable: "--font-geist-pixel",
   weight: "variable",
