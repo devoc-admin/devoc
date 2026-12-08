@@ -6,22 +6,22 @@
     animation-timing-function: linear, ease-in;
     animation-timeline: view(), view();
     animation-range:
-      cover 30% cover 50%,
-      entry 50% entry 100%;
+      cover 0% entry 100%,
+      /* scale */ cover 0% entry 100%; /* opacity */
   }
 }
 
 @keyframes scaleUp {
   from {
-    transform: scale(0.97);
+    transform: scale(0.95);
   }
   to {
-    transform: scale(1.03);
+    transform: scale(1.05);
   }
 }
 @keyframes opacityUp {
   from {
-    opacity: 0;
+    opacity: 0.5;
   }
   to {
     opacity: 1;
