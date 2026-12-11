@@ -23,7 +23,7 @@ function Layout({
 } & Props) {
   return (
     <div
-      className="flex aspect-9/19 w-65 flex-col rounded-4xl bg-white shadow-xl"
+      className="flex aspect-9/19 w-60 flex-col rounded-4xl bg-white shadow-xl"
       style={
         {
           "--primary-color": primaryColor,
