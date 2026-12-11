@@ -79,7 +79,7 @@ function Title({
       <h3
         className={cn(
           "font-fraunces",
-          "transition-[text-shadow] duration-500 group-hover:text-shadow-[0px_0px_15px_rgb(255_255_255_/_50%)]",
+          "transition-[text-shadow] duration-500 group-hover:text-shadow-[0px_0px_15px_rgb(255_255_255/50%)]",
           // ↔️
           "text-3xl sm:text-4xl"
         )}

@@ -8,8 +8,6 @@ import {
 import { FadeUp } from "@/components/dev-oc/animations/fade-up";
 import { SectionCatchline } from "@/components/dev-oc/section-catchline";
 import { cn } from "@/lib/utils";
-import { PContent } from "../_components/p-content";
-import { PIntro } from "../_components/p-intro";
 import { SectionTitle } from "../_components/section-title";
 import { VariableFont } from "../_components/variable-font";
 import { ServiceCard } from "./service-card";
@@ -24,7 +22,6 @@ export function SectionServices() {
           </SectionTitle>
           <Subtitle />
         </div>
-        <Description />
       </HeaderContainer>
 
       {/* 🃏🃏🃏 */}
@@ -76,30 +73,6 @@ function Subtitle() {
         </VariableFont>{" "}
         de la conception à la livraison
       </SectionCatchline>
-    </FadeUp>
-  );
-}
-
-// 🔤
-function Description() {
-  return (
-    <FadeUp amount={0.5} dir="down" disableOnMobile>
-      <div
-        className={cn(
-          "w-fit max-w-[60ch] space-y-4",
-          "md:text-right xl:text-left",
-          "md:self-end xl:self-start"
-        )}
-      >
-        <PIntro>
-          Plusieurs pôles d'expertise que nous mobilisons selon vos besoins, vos
-          délais et votre budget.
-        </PIntro>
-        <PContent>
-          Pas de surcoût ou de dépendance cachée et des services toujours
-          dimensionnés à votre usage réel.
-        </PContent>
-      </div>
     </FadeUp>
   );
 }
