@@ -16,7 +16,7 @@ export function MessageCircleIcon() {
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeMiterlimit="10"
-          strokeWidth="1.5"
+          strokeWidth="2.5"
         />
       </g>
     </svg>
