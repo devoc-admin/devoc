@@ -8,32 +8,10 @@ export const RatingBadge = ({
   className,
   ...props
 }: RatingBadgeProps) => (
-  <div
-    {...props}
-    className={cn(
-      "flex items-center",
-      // ↔️
-      "-space-x-0.5",
-      "xs:space-x-0",
-      "lg:-space-x-3",
-      className
-    )}
-  >
-    <Wreath
-      className={cn(
-        "shrink-0",
-        // ↔️
-        "2xl:size-16"
-      )}
-    />
+  <div {...props} className={cn("flex items-center", className)}>
+    <Wreath className="size-16" />
     {children}
-    <Wreath
-      className={cn(
-        "shrink-0 -scale-x-100",
-        //↔️
-        "2xl:size-16"
-      )}
-    />
+    <Wreath className="size-16 -scale-x-100" />
   </div>
 );
 

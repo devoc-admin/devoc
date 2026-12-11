@@ -1,7 +1,7 @@
 "use client";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BuildingIcon } from "../assets/building";
+import { BuildingIcon } from "../_assets/building";
 import { CSSEntryAnimation } from "./css-entry-animation";
 
 export function BadgePackCommunes({ className }: { className?: string }) {

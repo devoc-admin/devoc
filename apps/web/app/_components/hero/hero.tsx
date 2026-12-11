@@ -1,20 +1,21 @@
 "use client";
 import { cn } from "@/lib/utils.ts";
-import { BadgePackCommunes } from "./components/badge-pack-communes";
-import { CSSEntryAnimation } from "./components/css-entry-animation";
-import { HeroBackground as Background } from "./components/hero-background";
+import { BadgePackCommunes } from "./_components/badge-pack-communes";
+import { CSSEntryAnimation } from "./_components/css-entry-animation";
+import { HeroBackground as Background } from "./_components/hero-background";
 import {
   DecouvrirLeCollectifButton,
   DemarrerUnProjetButton,
-} from "./components/hero-buttons";
-import { HeroFounders } from "./components/hero-founders";
-import { HeroSubtitle as Description } from "./components/hero-subtitle";
-import { DevOc } from "./components/hero-title";
-
+} from "./_components/hero-buttons";
+import { HeroFounders } from "./_components/hero-founders";
+import { HeroSubtitle as Description } from "./_components/hero-subtitle";
+import { DevOc } from "./_components/hero-title";
+import { ProductsAnimation } from "./_components/products-animation/products-animation";
 export function Hero() {
   return (
     <GlobalContainer>
       <Background />
+      <ProductsAnimation />
       <ContentContainer>
         <DevOc />
         <Description />
@@ -33,7 +34,7 @@ export function Hero() {
   );
 }
 
-// 📦
+// 📦 =======================
 function GlobalContainer({ children }: { children: React.ReactNode }) {
   return (
     <div
