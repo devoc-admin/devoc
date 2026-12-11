@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useIdle } from "@/hooks/use-idle";
 import { useMatchMedia } from "@/hooks/use-match-media";
 import { cn } from "@/lib/utils.ts";
-import mobileBackground from "../assets/mobile_hero_background.webp";
+import mobileBackground from "../_assets/mobile_hero_background.webp";
 import s from "./styles.module.css";
 
 const SpecularBandsBackground = dynamic(

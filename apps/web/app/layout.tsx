@@ -24,25 +24,44 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <Html>
       <head>
         <FontsReadyScript />
         <JsonLd data={siteStructuredData} />
       </head>
-      <body
-        className={cn(fonts, "mx-auto flex min-h-screen flex-col font-sans")}
-      >
-        <main className="grow" id="main-content">
-          {children}
-        </main>
-
-        {/* ♿➡️ */}
+      <Body>
+        <Main>{children}</Main>
         <SkipLink />
-
-        {/* 🔧 */}
         <Helpers />
-      </body>
+      </Body>
+    </Html>
+  );
+}
+
+// 📦 ====================
+function Html({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr" suppressHydrationWarning>
+      {children}
     </html>
+  );
+}
+
+// 📦 ====================
+function Body({ children }: { children: React.ReactNode }) {
+  return (
+    <body className={cn(fonts, "mx-auto flex min-h-screen flex-col font-sans")}>
+      {children}
+    </body>
+  );
+}
+
+// 📦 ====================
+function Main({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="grow" id="main-content">
+      {children}
+    </main>
   );
 }
 

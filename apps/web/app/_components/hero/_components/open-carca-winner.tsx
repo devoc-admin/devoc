@@ -45,7 +45,7 @@ function LaureatsConcours() {
         "2xl:text-[0.95rem] 2xl:leading-tight"
       )}
     >
-      Lauréats concours Open Carca 2025
+      Lauréats concours <br /> Open Carca
     </span>
   );
 }
