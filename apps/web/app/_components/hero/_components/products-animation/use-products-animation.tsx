@@ -1,4 +1,4 @@
-/** biome-ignore-all lint/complexity/noForEach: <explanation> */
+/** biome-ignore-all lint/complexity/noForEach: exception */
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { GSDevTools } from "gsap/GSDevTools";
