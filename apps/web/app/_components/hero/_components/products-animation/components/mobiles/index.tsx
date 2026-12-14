@@ -6,6 +6,20 @@ import { MobileMockup } from "./components/mobile-mockup";
 import { CalendarIcon } from "./icons/calendar";
 import { ChartLineIcon } from "./icons/chart-line";
 import { MessageCircleIcon } from "./icons/message-circle";
+
+const ORANGE_YELLOW =
+  "color-mix(in oklch, var(--primary), var(--primary-lighter) 50%)";
+const ORANGE_RED = "var(--orange-red)";
+const ORANGE = `color-mix(in oklch, ${ORANGE_YELLOW}, ${ORANGE_RED})`;
+
+const tint = (color: string) => `color-mix(in oklch, ${color} 12%, white)`;
+
+const PALETTES = [
+  [ORANGE_YELLOW, tint(ORANGE_YELLOW)],
+  [ORANGE, tint(ORANGE)],
+  [ORANGE_RED, tint(ORANGE_RED)],
+];
+
 export function Mobiles() {
   return (
     <div className="relative flex h-130 w-150 gap-x-3">
@@ -26,8 +40,8 @@ const Mobile1 = (
     )}
     Icon={<ChartLineIcon />}
     indexActive={0}
-    primaryColor="#0138FF"
-    secondaryColor="#E4E9FF"
+    primaryColor={PALETTES[0][0]}
+    secondaryColor={PALETTES[0][1]}
     title="Dashboard"
   >
     <ChartWithCards />
@@ -43,8 +57,8 @@ const Mobile2 = (
     )}
     Icon={<MessageCircleIcon />}
     indexActive={1}
-    primaryColor="#9970F8"
-    secondaryColor="#F1EDFD"
+    primaryColor={PALETTES[1][0]}
+    secondaryColor={PALETTES[1][1]}
     title="Messagerie"
   >
     <Chat />
@@ -60,8 +74,8 @@ const Mobile3 = (
     )}
     Icon={<CalendarIcon />}
     indexActive={2}
-    primaryColor="#4CB48E"
-    secondaryColor="#ECF7F4"
+    primaryColor={PALETTES[2][0]}
+    secondaryColor={PALETTES[2][1]}
     title="Réservation"
   >
     <Calendar />
