@@ -1,11 +1,12 @@
 /** biome-ignore-all lint/complexity/noForEach: <explanation> */
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { GSDevTools } from "gsap/GSDevTools";
 import { useRef } from "react";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, GSDevTools);
 
-const PHASE_DURATION_IN_SECONDS = 3;
+const PHASE_DURATION_IN_SECONDS = 5;
 
 export function useProductsAnimation() {
   const scope = useRef<HTMLDivElement>(null);
@@ -37,6 +38,12 @@ export function useProductsAnimation() {
         `[data-anim='${INDICATOR_DOT_IDENTIFIER}']`,
         scope.current
       );
+
+      // 🛠️ DEV TOOLS
+      // Killed automatically by useGSAP's context on unmount
+      if (process.env.NODE_ENV === "development") {
+        GSDevTools.create({ animation: tl });
+      }
     },
     { scope }
   );

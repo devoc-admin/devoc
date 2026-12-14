@@ -4,7 +4,7 @@ import {
   INDICATOR_LABEL_IDENTIFIER,
 } from "../use-products-animation";
 
-const LABELS = ["Web", "Mobile", "IA", "Automatisation"];
+const LABELS = ["Mobile", "Web", "IA", "Automatisation"];
 
 export function Indicator() {
   return (

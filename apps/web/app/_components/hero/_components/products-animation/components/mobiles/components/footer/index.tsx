@@ -4,7 +4,9 @@ export function Footer({ indexActive = 0 }: { indexActive: number }) {
       <div className="flex items-center gap-x-6">
         {new Array(4)
           .fill(0)
-          .map((_, i) => (i === indexActive ? <ActiveDot /> : <Dot />))}
+          .map((_, i) =>
+            i === indexActive ? <ActiveDot key={i} /> : <Dot key={i} />
+          )}
       </div>
     </div>
   );

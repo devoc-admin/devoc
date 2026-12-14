@@ -21,6 +21,7 @@ function Container({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "absolute top-0 right-0 h-1/2 w-1/2",
+        "p-8",
         "grid place-items-center gap-y-3"
       )}
       ref={scope}
