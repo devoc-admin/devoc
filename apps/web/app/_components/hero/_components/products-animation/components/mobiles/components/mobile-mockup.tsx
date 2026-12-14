@@ -1,3 +1,5 @@
+import { cn } from "cn";
+import s from "../style.module.css";
 import { AvatarTexts } from "./avatar-texts";
 import { DragHandle } from "./drag-handle";
 import { Footer } from "./footer";
@@ -18,12 +20,17 @@ function Layout({
   primaryColor,
   secondaryColor,
   indexActive,
+  className,
 }: {
   children: React.ReactNode;
 } & Props) {
   return (
     <div
-      className="flex aspect-9/19 w-60 flex-col rounded-4xl bg-white shadow-xl"
+      className={cn(
+        "flex aspect-9/19 w-60 flex-col rounded-4xl bg-white shadow-xl",
+        s.mobile,
+        className
+      )}
       style={
         {
           "--primary-color": primaryColor,
@@ -50,6 +57,7 @@ function PaddedContent({ children }: { children: React.ReactNode }) {
 
 interface Props {
   children?: React.ReactNode;
+  className?: string;
   Icon: React.ReactNode;
   indexActive: number;
   primaryColor: string;
