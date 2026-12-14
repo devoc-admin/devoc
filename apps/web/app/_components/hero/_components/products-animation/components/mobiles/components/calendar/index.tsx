@@ -20,7 +20,9 @@ function Square({ active }: { active: boolean }) {
     <div
       className={cn(
         "size-8.5 rounded-sm",
-        active ? "bg-(--primary-color)" : "bg-slate-100"
+        active
+          ? "bg-(--primary-color)"
+          : "bg-slate-100 transition-colors hover:bg-(--secondary-color)"
       )}
     />
   );
