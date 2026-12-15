@@ -21,10 +21,11 @@ export function useProductsAnimation() {
 
       const labels = query(INDICATOR_LABEL_IDENTIFIER);
       const dots = query(INDICATOR_DOT_IDENTIFIER);
-      // Order matters: index i of this array is shown at phase i
-      const contents = [MOBILES_IDENTIFIER, WEB_VIEWS_IDENTIFIER].flatMap(
-        query
-      );
+      const contents = [
+        MOBILES_IDENTIFIER,
+        WEB_VIEWS_IDENTIFIER,
+        AUTOMATION_IDENTIFIER,
+      ].flatMap(query);
 
       const activate = (index: number) =>
         [dots, labels, contents].forEach((group) => {
@@ -66,6 +67,7 @@ export const INDICATOR_LABELS = ["Mobile", "Web", "Automatisation"];
 // CONTENTS
 export const MOBILES_IDENTIFIER = "mobiles";
 export const WEB_VIEWS_IDENTIFIER = "web-views";
+export const AUTOMATION_IDENTIFIER = "automation";
 
 export const PHASE_CONTENT_CLASSES = [
   "hidden data-[active=true]:block",
