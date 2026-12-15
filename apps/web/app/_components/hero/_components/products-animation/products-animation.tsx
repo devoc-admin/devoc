@@ -26,12 +26,13 @@ function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "absolute top-0 right-0 h-1/2 w-1/2",
-        "grid place-items-center gap-y-12"
+        "absolute top-1/2 right-0 w-1/2 translate-y-[-75%]",
+        "hidden 2xl:block"
       )}
-      ref={scope}
     >
-      {children}
+      <div className={cn("grid place-items-center gap-y-12")} ref={scope}>
+        {children}
+      </div>
     </div>
   );
 }

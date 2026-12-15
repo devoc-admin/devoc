@@ -6,10 +6,10 @@ export function OpenCarcaWinner() {
   return (
     <a
       className={cn(
-        "mb-3 -translate-x-5",
+        "mb-3",
         //↔️
         "hidden",
-        "2xl:inline-block"
+        "sm:inline-block"
       )}
       href={OPEN_CARCA_WINNER_URL}
       rel="noopener"
@@ -42,7 +42,7 @@ function LaureatsConcours() {
     <span
       className={cn(
         // ↔️
-        "2xl:text-[0.95rem] 2xl:leading-tight"
+        "text-[0.95rem] leading-tight"
       )}
     >
       Lauréats concours <br /> Open Carca
@@ -57,7 +57,7 @@ function CategorieEmergence() {
         "uppercase",
         "font-geist",
         // ↔️
-        "2xl:text-[0.7rem]"
+        "text-[0.7rem]"
       )}
     >
       Catégorie émergence

@@ -9,23 +9,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip.tsx";
 import { cn } from "@/lib/utils.ts";
-import { OpenCarcaWinner } from "./open-carca-winner";
-export function HeroFounders() {
-  return (
-    <Container>
-      {/* 🔠 */}
-      <LeftPart />
-      {/* 🖼️🖼️ */}
-      <RightPart />
-      {/* 🌿 */}
-      <OpenCarcaWinner />
-    </Container>
-  );
-}
 
 // ===================================
 // 📦
-function Container({ children }: { children: React.ReactNode }) {
+export function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
@@ -42,7 +29,7 @@ function Container({ children }: { children: React.ReactNode }) {
   );
 }
 
-function LeftPart() {
+export function LeftPart() {
   return (
     <div
       className={cn(
@@ -58,7 +45,7 @@ function LeftPart() {
   );
 }
 
-function RightPart() {
+export function RightPart() {
   return (
     <div className="-space-x-3">
       <ClementAvatar />
@@ -67,7 +54,7 @@ function RightPart() {
   );
 }
 
-function Founders() {
+export function Founders() {
   return (
     <div
       className={cn(
@@ -84,7 +71,7 @@ function Founders() {
   );
 }
 
-function ClementAndThibaut() {
+export function ClementAndThibaut() {
   return (
     <div
       className={cn(
@@ -106,11 +93,17 @@ function ClementAndThibaut() {
   );
 }
 
-function getGithubAvatarUrl({ id, res = 77 }: { id: number; res?: number }) {
+export function getGithubAvatarUrl({
+  id,
+  res = 77,
+}: {
+  id: number;
+  res?: number;
+}) {
   return `https://avatars.githubusercontent.com/u/${id}?s=${res}`;
 }
 
-function ClementAvatar() {
+export function ClementAvatar() {
   return (
     <AvatarWithTooltip
       fallback="CB"
@@ -121,7 +114,7 @@ function ClementAvatar() {
   );
 }
 
-function ThibautAvatar() {
+export function ThibautAvatar() {
   return (
     <AvatarWithTooltip
       fallback="TI"
@@ -132,7 +125,7 @@ function ThibautAvatar() {
   );
 }
 
-function AvatarWithTooltip({
+export function AvatarWithTooltip({
   name,
   fallback,
   url,

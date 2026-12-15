@@ -7,10 +7,11 @@ import {
   DecouvrirLeCollectifButton,
   DemarrerUnProjetButton,
 } from "./_components/hero-buttons";
-import { HeroFounders } from "./_components/hero-founders";
 import { HeroSubtitle as Description } from "./_components/hero-subtitle";
 import { DevOc } from "./_components/hero-title";
+import { OpenCarcaWinner } from "./_components/open-carca-winner";
 import { ProductsAnimation } from "./_components/products-animation/products-animation";
+
 export function Hero() {
   return (
     <GlobalContainer>
@@ -27,7 +28,7 @@ export function Hero() {
             <DemarrerUnProjetButton />
             <DecouvrirLeCollectifButton />
           </ButtonsContainer>
-          <HeroFounders />
+          <OpenCarcaWinner />
         </BottomContainer>
       </ContentContainer>
     </GlobalContainer>
