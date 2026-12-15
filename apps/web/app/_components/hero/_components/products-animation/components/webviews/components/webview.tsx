@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import s from "../style.module.css";
 
 export function Webview(props: Props) {
   return <Layout {...props}>{props.children}</Layout>;
@@ -18,6 +19,7 @@ function Layout({
       className={cn(
         "flex flex-col gap-y-4 rounded-2xl bg-white/80 p-6 shadow-xl backdrop-blur-sm",
         "aspect-video w-120",
+        s.webview,
         className
       )}
       style={

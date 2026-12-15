@@ -1,5 +1,9 @@
 import { cn } from "cn";
-import { PALETTES } from "../../use-products-animation";
+import {
+  MOBILES_IDENTIFIER,
+  PALETTES,
+  PHASE_CONTENT_CLASSES,
+} from "../../use-products-animation";
 import { Calendar } from "./components/calendar";
 import { ChartWithCards } from "./components/chart-with-cards";
 import { Chat } from "./components/chat";
@@ -10,7 +14,10 @@ import { MessageCircleIcon } from "./icons/message-circle";
 
 export function Mobiles() {
   return (
-    <div className="relative w-150">
+    <div
+      className={cn("relative w-150", PHASE_CONTENT_CLASSES)}
+      data-anim={MOBILES_IDENTIFIER}
+    >
       {Mobile1}
       {Mobile2}
       {Mobile3}
