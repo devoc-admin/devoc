@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import {
   AUTOMATION_IDENTIFIER,
+  PALETTES,
   PHASE_CONTENT_CLASSES,
 } from "../../use-products-animation";
 import { Line } from "./components/line";
@@ -21,24 +22,24 @@ export function Automation() {
           description="Nouveau lead"
           icon={<WebhookIcon />}
           name="Webhook"
-          primaryColor="#2FBA81"
-          secondaryColor="#EEFAF5"
+          primaryColor={PALETTES[0][0]}
+          secondaryColor={PALETTES[0][1]}
         />
         <Line style={{ "--animation-delay": "0s" } as React.CSSProperties} />
         <StepCard
           description="Score > 70"
           icon={<FilterIcon />}
           name="Filtre"
-          primaryColor="#1223FE"
-          secondaryColor="#EDF0FF"
+          primaryColor={PALETTES[2][0]}
+          secondaryColor={PALETTES[2][1]}
         />
         <Line style={{ "--animation-delay": "1.5s" } as React.CSSProperties} />
         <StepCard
           description="Qualification"
           icon={<AiIcon />}
           name="IA"
-          primaryColor="#895AF6"
-          secondaryColor="#F6F2FF"
+          primaryColor={PALETTES[1][0]}
+          secondaryColor={PALETTES[1][1]}
         />
       </div>
       {/* 2️⃣ second row */}
@@ -49,7 +50,7 @@ export function Automation() {
           description="Mise à jour"
           icon={<DatabaseIcon />}
           name="CRM"
-          primaryColor="#63738A"
+          primaryColor="#64748B"
           secondaryColor="#F3F5F6"
         />
         <Line style={{ "--animation-delay": "1s" } as React.CSSProperties} />
@@ -57,8 +58,8 @@ export function Automation() {
           description="#Sales"
           icon={<AirplaneIcon />}
           name="Slack"
-          primaryColor="#132CFF"
-          secondaryColor="#EDF0FF"
+          primaryColor={PALETTES[2][0]}
+          secondaryColor={PALETTES[2][1]}
         />
       </div>
     </Container>
@@ -69,10 +70,14 @@ export function Automation() {
 function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={cn(PHASE_CONTENT_CLASSES, s.automation)}
+      className={cn(PHASE_CONTENT_CLASSES)}
       data-anim={AUTOMATION_IDENTIFIER}
     >
-      <div className={cn("grid w-150 grid-cols-5 grid-rows-3")}>{children}</div>
+      {/* Entry keyframes live on the child so they don't override the
+          container's exit transition (opacity/scale) */}
+      <div className={cn("grid w-150 grid-cols-5 grid-rows-3", s.automation)}>
+        {children}
+      </div>
     </div>
   );
 }

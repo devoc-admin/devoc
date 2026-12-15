@@ -34,24 +34,27 @@ export function useProductsAnimation() {
           });
         });
 
-      const tl = gsap.timeline();
-
-      tl.fromTo(
+      // Intro: plays once, outside the loop so it doesn't flash on repeat
+      gsap.fromTo(
         `[data-anim='${INDICATOR_IDENTIFIER}']`,
         { opacity: 0 },
         { opacity: 1, duration: 2.5 }
-      )
-        // Absolute positions: phase i starts at i * PHASE_DURATION,
-        // in parallel with the indicator fade-in
-        .call(activate, [0], 0)
-        .call(activate, [1], PHASE_DURATION_IN_SECONDS)
-        .call(activate, [2], PHASE_DURATION_IN_SECONDS * 2);
+      );
+
+      const tl = gsap.timeline({ repeat: -1 }); // ♾️
+
+      INDICATOR_LABELS.forEach((_, i) => {
+        tl.call(activate, [i], i * PHASE_DURATION_IN_SECONDS);
+      });
+
+      // Extra step for timeline to handle last exit animation
+      tl.set({}, {}, INDICATOR_LABELS.length * PHASE_DURATION_IN_SECONDS);
 
       // 🛠️ DEV TOOLS
       // Killed automatically by useGSAP's context on unmount
-      if (process.env.NODE_ENV === "development") {
-        GSDevTools.create({ animation: tl });
-      }
+      // if (process.env.NODE_ENV === "development") {
+      //   GSDevTools.create({ animation: tl });
+      // }
     },
     { scope }
   );
