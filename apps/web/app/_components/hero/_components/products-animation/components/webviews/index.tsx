@@ -1,5 +1,9 @@
 import { cn } from "cn";
-import { PALETTES } from "../../use-products-animation";
+import {
+  PALETTES,
+  PHASE_CONTENT_CLASSES,
+  WEB_VIEWS_IDENTIFIER,
+} from "../../use-products-animation";
 import { ArticleCard } from "./components/article-card/article-card";
 import { BigCard } from "./components/big-card/big-card";
 import { BigLines } from "./components/big-lines";
@@ -10,7 +14,10 @@ import { Webview } from "./components/webview";
 
 export function WebViews() {
   return (
-    <div className="relative flex w-150">
+    <div
+      className={cn("relative w-150", PHASE_CONTENT_CLASSES)}
+      data-anim={WEB_VIEWS_IDENTIFIER}
+    >
       {Webview1}
       {Webview2}
       {Webview3}
