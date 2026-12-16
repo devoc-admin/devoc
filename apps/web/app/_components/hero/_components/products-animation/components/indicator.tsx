@@ -9,12 +9,21 @@ import {
 
 export function Indicator() {
   return (
-    <div
-      className="flex flex-col items-center gap-y-2"
-      data-anim={INDICATOR_IDENTIFIER}
-    >
+    <Container>
       <Texts />
       <Dots />
+    </Container>
+  );
+}
+
+// 📦 =======================================
+function Container({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      className={cn("hidden", "lg:flex lg:flex-col lg:items-center lg:gap-y-2")}
+      data-anim={INDICATOR_IDENTIFIER}
+    >
+      {children}
     </div>
   );
 }

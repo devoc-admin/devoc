@@ -56,7 +56,8 @@ export function DecouvrirLeCollectifButton() {
         "hover:brightness-102!",
         sharedClasses,
         responsiveClasses,
-        "xs:flex! hidden!"
+        "hidden!",
+        "lg:flex!"
       )}
       href="#collectif"
       style={

@@ -34,7 +34,6 @@ export function useProductsAnimation() {
           });
         });
 
-      // Intro: plays once, outside the loop so it doesn't flash on repeat
       gsap.fromTo(
         `[data-anim='${INDICATOR_IDENTIFIER}']`,
         { opacity: 0 },
@@ -74,8 +73,8 @@ export const AUTOMATION_IDENTIFIER = "automation";
 
 export const PHASE_CONTENT_CLASSES = [
   "hidden data-[active=true]:block",
-  "scale-95 opacity-0",
-  "data-[active=true]:scale-100 data-[active=true]:opacity-100",
+  "scale-95 data-[active=true]:scale-100",
+  "data-[active=true]:opacity-100 opacity-0",
   "transition-[display,opacity,scale] transition-discrete duration-500 ease-out",
 ];
 

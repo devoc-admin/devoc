@@ -1,10 +1,19 @@
 import { cn } from "cn";
 import { PALETTES } from "../../../../use-products-animation";
 import s from "./style.module.css";
-export function Line({ style }: { style: React.CSSProperties }) {
+export function Line({
+  style,
+  className,
+}: {
+  style: React.CSSProperties;
+  className?: string;
+}) {
   return (
     <div
-      className="self-center border border-dashed border-gray-300"
+      className={cn(
+        "self-center border border-dashed border-gray-300",
+        className
+      )}
       style={style}
     >
       <div className="relative size-full">
