@@ -15,7 +15,7 @@ import { Webview } from "./components/webview";
 export function WebViews() {
   return (
     <div
-      className={cn("relative w-150", PHASE_CONTENT_CLASSES)}
+      className={cn("relative", PHASE_CONTENT_CLASSES)}
       data-anim={WEB_VIEWS_IDENTIFIER}
     >
       {Webview1}

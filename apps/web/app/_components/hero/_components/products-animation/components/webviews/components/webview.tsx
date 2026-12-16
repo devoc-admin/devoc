@@ -18,7 +18,9 @@ function Layout({
     <div
       className={cn(
         "flex flex-col gap-y-4 rounded-2xl bg-white/80 p-6 shadow-xl backdrop-blur-sm",
-        "aspect-video w-120",
+        "aspect-video",
+        "w-90",
+        "sm:w-120",
         s.webview,
         className
       )}

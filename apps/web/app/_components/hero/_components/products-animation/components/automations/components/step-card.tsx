@@ -6,9 +6,10 @@ export function StepCard({
   name,
   description,
   icon,
+  className,
 }: Props) {
   return (
-    <Container>
+    <Container className={className}>
       <CircleLeft />
       <Header>
         <Icon
@@ -25,14 +26,23 @@ export function StepCard({
 }
 
 // 📦 =========================
-function Container({ children }: { children: React.ReactNode }) {
+function Container({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={cn(
         "relative z-1",
-        "min-w-40 pb-10!",
+        "pb-10!",
         "shadow-md",
-        "flex flex-col gap-y-3 rounded-md border border-zinc-300 bg-white p-3"
+        "flex flex-col gap-y-3 rounded-md border border-zinc-300 bg-white p-3",
+        // ↔️
+        "min-w-40",
+        className
       )}
     >
       {children}
@@ -98,6 +108,7 @@ function Description({ children }: { children: React.ReactNode }) {
 }
 
 interface Props {
+  className?: string;
   description: string;
   icon: React.ReactNode;
   name: string;

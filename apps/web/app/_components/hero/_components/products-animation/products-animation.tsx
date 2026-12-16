@@ -26,13 +26,13 @@ function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "absolute top-1/2 right-0 w-1/2 translate-y-[-75%]",
-        "hidden 2xl:block"
+        "[@media(max-height:500px)]:hidden",
+        "flex grow flex-col",
+        "lg:absolute lg:top-1/2 lg:right-0 lg:size-[50%] lg:-translate-y-1/2 lg:gap-y-8"
       )}
+      ref={scope}
     >
-      <div className={cn("grid place-items-center gap-y-12")} ref={scope}>
-        {children}
-      </div>
+      {children}
     </div>
   );
 }
@@ -40,7 +40,17 @@ function Container({ children }: { children: React.ReactNode }) {
 // 📦 =================================================
 function ContentContainer({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid h-125 w-full justify-center *:[grid-area:1/1]">
+    <div
+      className={cn(
+        "grid grow justify-center *:[grid-area:1/1]",
+        // ↔️
+        "mb-16 origin-bottom scale-50",
+        "xs:mb-16 xs:scale-60 xs:origin-bottom",
+        "lg:mb-0 lg:origin-top lg:scale-70",
+        "xl:scale-90",
+        "2xl:scale-100"
+      )}
+    >
       {children}
     </div>
   );

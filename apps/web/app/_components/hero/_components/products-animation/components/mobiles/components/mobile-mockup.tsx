@@ -27,7 +27,7 @@ function Layout({
   return (
     <div
       className={cn(
-        "flex aspect-9/19 w-60 flex-col rounded-4xl bg-white shadow-xl",
+        "flex aspect-9/19 min-w-60 flex-col rounded-4xl bg-white shadow-xl",
         s.mobile,
         className
       )}

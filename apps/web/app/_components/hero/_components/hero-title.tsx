@@ -27,7 +27,7 @@ function H1({ children }: { children: React.ReactNode }) {
         "sm:text-[10rem]",
         "md:text-[11rem]",
         "lg:text-[12rem]",
-        "xl:text-[16rem]",
+        "xl:text-[15rem]",
         "2xl:text-[18rem]",
         // ↔️
         "-ml-4",

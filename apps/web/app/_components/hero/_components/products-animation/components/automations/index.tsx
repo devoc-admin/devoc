@@ -33,8 +33,12 @@ export function Automation() {
           primaryColor={PALETTES[2][0]}
           secondaryColor={PALETTES[2][1]}
         />
-        <Line style={{ "--animation-delay": "1.5s" } as React.CSSProperties} />
+        <Line
+          className={cn("hidden", "2xl:block")}
+          style={{ "--animation-delay": "1.5s" } as React.CSSProperties}
+        />
         <StepCard
+          className={cn("hidden", "2xl:flex")}
           description="Qualification"
           icon={<AiIcon />}
           name="IA"
@@ -43,7 +47,14 @@ export function Automation() {
         />
       </div>
       {/* 2️⃣ second row */}
-      <div className="col-span-full" />
+      <div
+        className={cn(
+          "col-span-full",
+          // ↔️
+          "hidden",
+          "2xl:block"
+        )}
+      />
       {/* 3️⃣ third row */}
       <div className="col-span-full grid grid-cols-subgrid">
         <StepCard
@@ -75,7 +86,17 @@ function Container({ children }: { children: React.ReactNode }) {
     >
       {/* Entry keyframes live on the child so they don't override the
           container's exit transition (opacity/scale) */}
-      <div className={cn("grid w-150 grid-cols-5 grid-rows-3", s.automation)}>
+      <div
+        className={cn(
+          "grid",
+          // ↔️
+          "w-100 grid-cols-[auto_1fr_auto] grid-rows-2 gap-y-8",
+          "xs:w-125",
+          "sm:w-150 sm:grid-cols-3",
+          "2xl:grid-cols-5",
+          s.automation
+        )}
+      >
         {children}
       </div>
     </div>

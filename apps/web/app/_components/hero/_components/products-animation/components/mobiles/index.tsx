@@ -15,7 +15,7 @@ import { MessageCircleIcon } from "./icons/message-circle";
 export function Mobiles() {
   return (
     <div
-      className={cn("relative w-150", PHASE_CONTENT_CLASSES)}
+      className={cn("relative", PHASE_CONTENT_CLASSES)}
       data-anim={MOBILES_IDENTIFIER}
     >
       {Mobile1}
@@ -28,10 +28,10 @@ export function Mobiles() {
 const Mobile1 = (
   <MobileMockup
     className={cn(
-      "absolute top-1/2 left-1/2",
-      "translate-x-[-110%] translate-y-[-50%]",
-      "opacity-80",
-      "-rotate-8"
+      "absolute top-1/2 left-1/2 translate-y-[-50%] -rotate-8",
+      // ↔️
+      "translate-x-[-80%]",
+      "sm:translate-x-[-110%] sm:opacity-80"
     )}
     Icon={<ChartLineIcon />}
     indexActive={0}
@@ -45,10 +45,10 @@ const Mobile1 = (
 const Mobile2 = (
   <MobileMockup
     className={cn(
-      "absolute top-1/2 left-1/2",
-      "translate-x-[-50%] translate-y-[-45%]",
-      "-rotate-2",
-      "opacity-90"
+      "absolute top-1/2 left-1/2 translate-y-[-45%] -rotate-2 opacity-90",
+      // ↔️
+      "hidden translate-x-0",
+      "sm:block sm:translate-x-[-50%]"
     )}
     Icon={<MessageCircleIcon />}
     indexActive={1}
@@ -62,10 +62,10 @@ const Mobile2 = (
 const Mobile3 = (
   <MobileMockup
     className={cn(
-      "absolute top-1/2 left-1/2",
-      "translate-x-[15%] translate-y-[-50%]",
-      "rotate-4",
-      "opacity-100"
+      "absolute top-1/2 left-1/2 translate-y-[-50%] rotate-4 opacity-100",
+      // ↔️
+      "translate-x-0",
+      "sm:translate-x-[15%]"
     )}
     Icon={<CalendarIcon />}
     indexActive={2}
