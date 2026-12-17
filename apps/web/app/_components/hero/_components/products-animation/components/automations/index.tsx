@@ -49,12 +49,13 @@ export function Automation() {
       {/* 2️⃣ second row */}
       <div
         className={cn(
-          "col-span-full",
           // ↔️
           "hidden",
-          "2xl:block"
+          "2xl:col-start-3 2xl:col-end-6 2xl:grid 2xl:grid-cols-subgrid"
         )}
-      />
+      >
+        <CurvedLine />
+      </div>
       {/* 3️⃣ third row */}
       <div className="col-span-full grid grid-cols-subgrid">
         <StepCard
@@ -64,7 +65,10 @@ export function Automation() {
           primaryColor="#64748B"
           secondaryColor="#F3F5F6"
         />
-        <Line style={{ "--animation-delay": "1s" } as React.CSSProperties} />
+        <Line
+          ballDirection="reverse"
+          style={{ "--animation-delay": "1s" } as React.CSSProperties}
+        />
         <StepCard
           description="#Sales"
           icon={<AirplaneIcon />}
@@ -77,11 +81,53 @@ export function Automation() {
   );
 }
 
+function CurvedLine() {
+  return (
+    <svg aria-hidden="true" height="100" viewBox="0 0 450 100" width="450">
+      {/* Arrow head */}
+      <path
+        d="
+           M 85, 95
+           L  90, 100
+           L  95, 95"
+        fill="none"
+        stroke="var(--color-gray-300)"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+      {/* Line */}
+      <path
+        d="
+           M 90.5, 100
+           Q 80, 50, 225, 50
+           Q 360, 50, 360, 0"
+        fill="none"
+        id="route"
+        stroke="var(--color-gray-300)"
+        strokeDasharray="3 3"
+        strokeLinecap="butt"
+        strokeWidth="2"
+      />
+      <circle fill="var(--color-orange-red)" r="6">
+        <animateMotion
+          calcMode="linear"
+          dur="6s"
+          keyPoints="1;0"
+          keyTimes="0;1"
+          repeatCount="indefinite"
+        >
+          <mpath href="#route" />
+        </animateMotion>
+      </circle>
+    </svg>
+  );
+}
+
 // 📦 ======================
 function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={cn(PHASE_CONTENT_CLASSES)}
+      className={cn(PHASE_CONTENT_CLASSES, "grid place-items-center")}
       data-anim={AUTOMATION_IDENTIFIER}
     >
       {/* Entry keyframes live on the child so they don't override the
@@ -90,10 +136,10 @@ function Container({ children }: { children: React.ReactNode }) {
         className={cn(
           "grid",
           // ↔️
-          "w-100 grid-cols-[auto_1fr_auto] grid-rows-2 gap-y-8",
-          "xs:w-125",
-          "sm:w-150 sm:grid-cols-3",
-          "2xl:grid-cols-5",
+          "w-100 grid-cols-[auto_1fr_auto] grid-rows-2",
+          "xs:w-125 xs:gap-y-8",
+          "sm:w-150 sm:grid-cols-3 sm:gap-y-8",
+          "2xl:w-fit 2xl:grid-cols-[170px_80px_170px_80px_170px] 2xl:grid-rows-[1fr_auto_1fr] 2xl:gap-y-0",
           s.automation
         )}
       >
