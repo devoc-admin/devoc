@@ -4,9 +4,11 @@ import s from "./style.module.css";
 export function Line({
   style,
   className,
+  ballDirection = "normal",
 }: {
   style: React.CSSProperties;
   className?: string;
+  ballDirection?: "normal" | "reverse";
 }) {
   return (
     <div
@@ -17,14 +19,14 @@ export function Line({
       style={style}
     >
       <div className="relative size-full">
-        <OrangeRedBall />
+        <OrangeRedBall direction={ballDirection} />
       </div>
     </div>
   );
 }
 
 // 🔵
-function OrangeRedBall() {
+function OrangeRedBall({ direction }: { direction?: "normal" | "reverse" }) {
   return (
     <div
       className={cn(
@@ -33,6 +35,7 @@ function OrangeRedBall() {
       )}
       style={{
         backgroundColor: PALETTES[2][0],
+        animationDirection: direction === "reverse" ? "reverse" : "normal",
       }}
     />
   );
