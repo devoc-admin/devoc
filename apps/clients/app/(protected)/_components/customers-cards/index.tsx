@@ -1,3 +1,4 @@
+import { RevealWhenImagesReady } from "@/components/reveal-when-images-ready";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getMyCustomers } from "@/lib/customers";
 import { AddCustomerCard, CustomerCard } from "../customer-card";
@@ -10,12 +11,14 @@ export async function CustomersCards() {
   const isAdmin = user.type === "admin";
 
   return (
-    <Container>
-      {customers.map((customer) => (
-        <CustomerCard customer={customer} key={customer.id} />
-      ))}
-      {isAdmin && <AddCustomerCard />}
-    </Container>
+    <RevealWhenImagesReady>
+      <Container>
+        {customers.map((customer) => (
+          <CustomerCard customer={customer} key={customer.id} />
+        ))}
+        {isAdmin && <AddCustomerCard />}
+      </Container>
+    </RevealWhenImagesReady>
   );
 }
 
