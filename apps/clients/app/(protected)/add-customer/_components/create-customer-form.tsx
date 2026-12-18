@@ -46,7 +46,7 @@ function FormContainer({ children }: { children: React.ReactNode }) {
 // 🆎 ====================================
 function Title() {
   return (
-    <h2 className="font-heading text-3xl font-semibold">Ajouter un client</h2>
+    <h2 className="font-heading text-3xl font-semibold">Créer un client</h2>
   );
 }
 
@@ -94,7 +94,7 @@ function LogoInput() {
         <FileUpload
           accept={LOGO_ACCEPT}
           browseLabel="Chercher"
-          description="Charger ici le logo du client"
+          description="Charger ici le logo du client au format png"
           label="Logo"
           maxSize={LOGO_MAX_SIZE}
           multiple={false}
