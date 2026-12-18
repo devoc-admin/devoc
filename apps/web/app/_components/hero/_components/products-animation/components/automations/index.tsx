@@ -127,7 +127,12 @@ function CurvedLine() {
 function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={cn(PHASE_CONTENT_CLASSES, "grid place-items-center")}
+      className={cn(
+        PHASE_CONTENT_CLASSES,
+        // Override only the *active* display: a bare `grid` would make cn
+        // drop `hidden` and get beaten by `data-[active=true]:block`
+        "place-items-center data-[active=true]:grid"
+      )}
       data-anim={AUTOMATION_IDENTIFIER}
     >
       {/* Entry keyframes live on the child so they don't override the
