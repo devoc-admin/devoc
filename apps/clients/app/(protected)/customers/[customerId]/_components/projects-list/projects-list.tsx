@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RevealWhenImagesReady } from "@/components/reveal-when-images-ready";
 import { getCustomer } from "@/lib/customers";
 
 export async function ProjectsList({ customerId }: { customerId: string }) {
@@ -7,15 +8,17 @@ export async function ProjectsList({ customerId }: { customerId: string }) {
   const { projects } = await getCustomer(customerId);
 
   return (
-    <Container>
-      {projects.map((project) => (
-        <ProjectCard
-          customerId={customerId}
-          key={project.id}
-          project={project}
-        />
-      ))}
-    </Container>
+    <RevealWhenImagesReady>
+      <Container>
+        {projects.map((project) => (
+          <ProjectCard
+            customerId={customerId}
+            key={project.id}
+            project={project}
+          />
+        ))}
+      </Container>
+    </RevealWhenImagesReady>
   );
 }
 
