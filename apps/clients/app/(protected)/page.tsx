@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Loader } from "@/components/ui/loader";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getMyCustomers } from "@/lib/customers";
-import { CustomersList } from "./_components/customers-list/customers-list";
+import { CustomersCards } from "./_components/customers-cards";
 
 export default async function Page() {
   // 🐝
@@ -20,7 +20,7 @@ export default async function Page() {
   return (
     <div className="size-full">
       <Suspense fallback={<CenteredLoader />}>
-        <CustomersList />
+        <CustomersCards />
       </Suspense>
     </div>
   );
