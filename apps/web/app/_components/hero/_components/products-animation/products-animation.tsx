@@ -42,7 +42,7 @@ function ContentContainer({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "grid grow grid-cols-1 justify-center *:[grid-area:1/1]",
+        "grid grow grid-cols-1 justify-items-center *:[grid-area:1/1]",
         // ↔️
         "mb-16 origin-bottom scale-50",
         "xs:mb-16 xs:scale-60 xs:origin-bottom",

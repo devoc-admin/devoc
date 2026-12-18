@@ -7,7 +7,7 @@ import { useRef } from "react";
 gsap.registerPlugin(useGSAP, GSDevTools);
 
 const PHASE_DURATION_IN_SECONDS = 5;
-
+const STARTING_DELAY_IN_SECONDS = 0.75;
 export function useProductsAnimation() {
   const scope = useRef<HTMLDivElement>(null);
 
@@ -37,10 +37,13 @@ export function useProductsAnimation() {
       gsap.fromTo(
         `[data-anim='${INDICATOR_IDENTIFIER}']`,
         { opacity: 0 },
-        { opacity: 1, duration: 2.5 }
+        { opacity: 1, duration: 2.5, delay: STARTING_DELAY_IN_SECONDS }
       );
 
-      const tl = gsap.timeline({ repeat: -1 }); // ♾️
+      const tl = gsap.timeline({
+        repeat: -1,
+        delay: STARTING_DELAY_IN_SECONDS,
+      }); // ♾️
 
       INDICATOR_LABELS.forEach((_, i) => {
         tl.call(activate, [i], i * PHASE_DURATION_IN_SECONDS);
