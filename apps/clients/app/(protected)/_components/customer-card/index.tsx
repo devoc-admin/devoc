@@ -1,27 +1,23 @@
+import { cn } from "cn";
+import { Plus as AddCustomerIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { getMyCustomers } from "@/lib/customers";
+import type { getMyCustomers } from "@/lib/customers";
 
-export async function CustomersList() {
-  // 🐝
-  const customers = await getMyCustomers();
-
+export function AddCustomerCard() {
   return (
-    <Container>
-      {customers.map((customer) => (
-        <CustomerCard customer={customer} key={customer.id} />
-      ))}
-    </Container>
+    <Link href={"/add-customer"}>
+      <Card>
+        <div className="flex flex-col items-center gap-y-4">
+          <AddCustomerIcon size={64} />
+          <p>Créer un client</p>
+        </div>
+      </Card>
+    </Link>
   );
 }
 
-// 📦
-export function Container({ children }: { children: React.ReactNode }) {
-  return <div className="flex gap-x-4">{children}</div>;
-}
-
-// 🃏
-function CustomerCard({
+export function CustomerCard({
   customer,
 }: {
   customer: Awaited<ReturnType<typeof getMyCustomers>>[number];
@@ -42,12 +38,17 @@ function CustomerCard({
 // 📦
 export function Card({ children }: { children: React.ReactNode }) {
   return (
-    <button
-      className="grid h-65 w-80 cursor-pointer place-items-center rounded-2xl border transition-transform hover:scale-101 active:scale-99"
-      type="button"
+    <div
+      className={cn(
+        "grid h-65 w-80 place-items-center",
+        "cursor-pointer",
+        "rounded-2xl",
+        "border",
+        "transition-transform hover:scale-102 active:scale-99"
+      )}
     >
       {children}
-    </button>
+    </div>
   );
 }
 
@@ -82,5 +83,5 @@ export function CompanyLogo({ customerId }: { customerId: number }) {
 
 // 🆎
 export function Title({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-medium">{children}</h2>;
+  return <h2 className="text-xl font-medium">{children}</h2>;
 }
