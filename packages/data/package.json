@@ -25,7 +25,7 @@
   "dependencies": {
     "@dev-oc/auth": "workspace:*",
     "@neondatabase/serverless": "catalog:db",
-    "@vercel/blob": "^2.9.0",
+    "@vercel/blob": "^3.0.0",
     "drizzle-orm": "catalog:db"
   },
   "devDependencies": {
