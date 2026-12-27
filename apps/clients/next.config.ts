@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "3mb",
     },
   },
+  // 🙈 Client mockups are public but must stay out of search engines
+  headers: () => [
+    {
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      source: "/preview/:path*",
+    },
+  ],
   outputFileTracingRoot: path.join(import.meta.dirname, "../../"),
   serverExternalPackages: ["pg"],
   turbopack: {

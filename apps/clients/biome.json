@@ -1,6 +1,9 @@
 {
   "root": false,
   "extends": "//",
+  "files": {
+    "includes": ["!**/previews", "!**/public/preview"]
+  },
   "linter": {
     "rules": {
       "style": {

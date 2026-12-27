@@ -6,5 +6,6 @@ export const proxy = createAuthProxy({
 });
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|icon.svg).*)"],
+  // 🌍 /preview/* is public: client mockups are shared without an account
+  matcher: ["/((?!api|_next/static|_next/image|icon.svg|preview/).*)"],
 };

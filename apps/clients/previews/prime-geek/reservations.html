@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réserve ton poste — Prime Geek</title>
+  <meta name="description" content="Choisis ta date, ton créneau et ton siège parmi 30 postes gaming à Auch. À partir de 3 € les 30 minutes.">
+  <meta name="theme-color" content="#060b14">
+  <link rel="icon" href="/preview/prime-geek/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/preview/prime-geek/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/preview/prime-geek/assets/style.css">
+  <script src="/preview/prime-geek/assets/main.js" defer></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+    <symbol id="shopping-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol>
+  </svg>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="topbar">
+    <span><span class="d">Ouvert 7j/7 · 14h–02h</span><span class="m">7j/7 · 14h–02h</span></span><i></i><span><span class="d">Livraison offerte dès 60 € · Retrait en 2h</span><span class="m">Livraison dès 60 €</span></span>
+  </div>
+  <header class="nav">
+    <a class="logo" href="/preview/prime-geek"><svg class="icon" aria-hidden="true"><use href="#crown"/></svg>PRIME GEEK</a>
+    <nav class="links" id="menu" aria-label="Navigation principale">
+      <a href="/preview/prime-geek/boutique">Boutique</a>
+      <a href="/preview/prime-geek/reservations" class="on" aria-current="page">Réservations</a>
+      <a href="/preview/prime-geek#abonnements">Abonnements</a>
+      <a href="/preview/prime-geek#evenements">Événements</a>
+      <a href="/preview/prime-geek#club">Club E-Sport</a>
+    </nav>
+    <div class="actions">
+      <a href="/preview/prime-geek/boutique#recherche" aria-label="Rechercher"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></a>
+      <a class="cart" href="/preview/prime-geek/boutique" aria-label="Panier, 2 articles"><svg class="icon" aria-hidden="true"><use href="#shopping-bag"/></svg><span class="count">2</span></a>
+      <a class="btn btn-primary" href="/preview/prime-geek/reservations">Réserver <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="wrap">
+      <header class="page-head res-head">
+        <p class="crumb"><a href="/preview/prime-geek">Accueil</a><span>/</span>Réservations</p>
+        <div class="res-title">
+          <div>
+            <h1>Réserve ton poste.</h1>
+            <p>Choisis ta date, ton créneau et ton siège. Confirmation immédiate.</p>
+          </div>
+          <ol class="steps">
+            <li><a href="#date" aria-current="step"><span class="mono">01</span><span class="d">Date &amp; durée</span><span class="m">Date</span></a></li>
+            <li><a href="#poste"><span class="mono">02</span><span class="d">Poste &amp; joueurs</span><span class="m">Poste</span></a></li>
+            <li><a href="#paiement"><span class="mono">03</span>Paiement</a></li>
+          </ol>
+        </div>
+      </header>
+
+      <form class="res" id="reservation" data-soon="Le paiement en ligne n'est pas encore ouvert : rien n'a été réservé.">
+        <div class="controls">
+          <fieldset id="date">
+            <legend><span class="mono">01</span>Date</legend>
+            <div class="days">
+            <label class="opt fill"><input type="radio" name="date" value="Lun. 09 sept."><small>LUN</small><b>09</b></label>
+            <label class="opt fill"><input type="radio" name="date" value="Mar. 10 sept."><small>MAR</small><b>10</b></label>
+            <label class="opt fill"><input type="radio" name="date" value="Mer. 11 sept."><small>MER</small><b>11</b></label>
+            <label class="opt fill"><input type="radio" name="date" value="Jeu. 12 sept."><small>JEU</small><b>12</b></label>
+            <label class="opt fill"><input type="radio" name="date" value="Ven. 13 sept."><small>VEN</small><b>13</b></label>
+            <label class="opt fill"><input type="radio" name="date" value="Sam. 14 sept." checked><small>SAM</small><b>14</b></label>
+            <label class="opt fill"><input type="radio" name="date" value="Dim. 15 sept."><small>DIM</small><b>15</b></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="mono">02</span>Heure de début</legend>
+            <div class="times">
+            <label class="opt fill"><input type="radio" name="heure" value="14"><b>14h</b><small>18 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="15"><b>15h</b><small>17 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="16"><b>16h</b><small>15 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="17"><b>17h</b><small>12 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="18"><b>18h</b><small>9 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="19"><b>19h</b><small>4 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="20" checked><b>20h</b><small>6 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="21"><b>21h</b><small>8 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="22"><b>22h</b><small>11 libres</small></label>
+            <label class="opt fill"><input type="radio" name="heure" value="23"><b>23h</b><small>14 libres</small></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="mono">03</span>Durée</legend>
+            <div class="durs">
+            <label class="opt tint">
+              <input type="radio" name="duree" value="30" data-price="3" data-label="30 min">
+              <span class="label">30 MIN<svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+              <span class="cost"><b>3 €</b><small>6 €/h</small></span>
+            </label>
+            <label class="opt tint">
+              <input type="radio" name="duree" value="60" data-price="7" data-label="1 heure">
+              <span class="label">1 HEURE<svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+              <span class="cost"><b>7 €</b><small>7 €/h</small></span>
+            </label>
+            <label class="opt tint">
+              <input type="radio" name="duree" value="120" data-price="12" data-label="2 heures" checked>
+              <span class="label">2 HEURES<svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+              <span class="cost"><b>12 €</b><small>6 €/h</small></span>
+            </label>
+            <label class="opt tint">
+              <input type="radio" name="duree" value="180" data-price="17" data-label="3 heures">
+              <span class="label">3 HEURES<svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+              <span class="cost"><b>17 €</b><small>5,67 €/h</small></span>
+            </label>
+            </div>
+          </fieldset>
+          <fieldset id="poste">
+            <legend><span class="mono">04</span>Ton poste</legend>
+            <p class="seat-key"><span><i></i>Disponible</span><span><i class="taken"></i>Occupé</span><span><i class="mine"></i>Votre poste</span></p>
+            <div class="map card">
+            <div class="seats"><span aria-hidden="true">A</span>
+              <label class="opt"><input type="radio" name="poste" value="A1" disabled>A1</label>
+              <label class="opt"><input type="radio" name="poste" value="A2" disabled>A2</label>
+              <label class="opt"><input type="radio" name="poste" value="A3" disabled>A3</label>
+              <label class="opt"><input type="radio" name="poste" value="A4">A4</label>
+              <label class="opt"><input type="radio" name="poste" value="A5" disabled>A5</label>
+              <label class="opt"><input type="radio" name="poste" value="A6">A6</label>
+              <label class="opt"><input type="radio" name="poste" value="A7">A7</label>
+              <label class="opt"><input type="radio" name="poste" value="A8" disabled>A8</label>
+              <label class="opt"><input type="radio" name="poste" value="A9">A9</label>
+              <label class="opt"><input type="radio" name="poste" value="A10">A10</label>
+            </div>
+            <div class="seats"><span aria-hidden="true">B</span>
+              <label class="opt"><input type="radio" name="poste" value="B1">B1</label>
+              <label class="opt"><input type="radio" name="poste" value="B2" disabled>B2</label>
+              <label class="opt"><input type="radio" name="poste" value="B3">B3</label>
+              <label class="opt"><input type="radio" name="poste" value="B4">B4</label>
+              <label class="opt"><input type="radio" name="poste" value="B5" disabled>B5</label>
+              <label class="opt"><input type="radio" name="poste" value="B6">B6</label>
+              <label class="opt"><input type="radio" name="poste" value="B7" checked>B7</label>
+              <label class="opt"><input type="radio" name="poste" value="B8">B8</label>
+              <label class="opt"><input type="radio" name="poste" value="B9">B9</label>
+              <label class="opt"><input type="radio" name="poste" value="B10">B10</label>
+            </div>
+            <div class="seats"><span aria-hidden="true">C</span>
+              <label class="opt"><input type="radio" name="poste" value="C1" disabled>C1</label>
+              <label class="opt"><input type="radio" name="poste" value="C2">C2</label>
+              <label class="opt"><input type="radio" name="poste" value="C3">C3</label>
+              <label class="opt"><input type="radio" name="poste" value="C4" disabled>C4</label>
+              <label class="opt"><input type="radio" name="poste" value="C5">C5</label>
+              <label class="opt"><input type="radio" name="poste" value="C6">C6</label>
+              <label class="opt"><input type="radio" name="poste" value="C7" disabled>C7</label>
+              <label class="opt"><input type="radio" name="poste" value="C8">C8</label>
+              <label class="opt"><input type="radio" name="poste" value="C9">C9</label>
+              <label class="opt"><input type="radio" name="poste" value="C10">C10</label>
+            </div>
+              <p class="map-note row"><span>Écran 240 Hz · RTX 4070 · Casque fourni</span><span><span data-out="rangee">Rangée B</span><span class="d" data-wall> · mur gauche</span></span></p>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span class="mono">05</span>Joueurs</legend>
+            <div class="players">
+              <label class="opt tint"><input type="radio" name="joueurs" value="1" checked><span><b>1 joueur</b><span class="desc">Inclus dans le tarif</span></span><i></i></label>
+              <label class="opt tint"><input type="radio" name="joueurs" value="2"><span><b>2 joueurs</b><span class="desc"><span class="d">+ 3 € par session — écran partagé</span><span class="m">+ 3 € · écran partagé</span></span></span><i></i></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="summary card" id="paiement" aria-label="Récapitulatif">
+          <div class="row"><h2>VOTRE RÉSERVATION</h2><span class="mono">PG-0412</span></div>
+          <dl class="details">
+            <div><dt>Date</dt><dd data-out="date">Sam. 14 sept.</dd></div>
+            <div><dt>Heure</dt><dd data-out="heure">20h – 22h</dd></div>
+            <div><dt>Durée</dt><dd data-out="duree">2 heures</dd></div>
+            <div><dt>Poste</dt><dd data-out="poste">B-07 · rangée B</dd></div>
+            <div><dt>Joueurs</dt><dd data-out="joueurs">1 joueur</dd></div>
+          </dl>
+          <dl class="lines">
+            <div><dt data-out="session">Session 2 heures</dt><dd data-out="base">12,00 €</dd></div>
+            <div><dt>2e joueur</dt><dd data-out="extra">—</dd></div>
+          </dl>
+          <div class="total"><p><b>Total à payer</b><small>TVA incluse</small></p><output data-out="total">12,00 €</output></div>
+          <button class="btn btn-primary">Confirmer et payer <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+          <p class="fine">Annulation ou modification gratuite jusqu'à 1 h avant la session.</p>
+          <p class="secure"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Paiement sécurisé · CB, Apple Pay, Google Pay</p>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-brand">
+        <a class="logo" href="/preview/prime-geek"><svg class="icon" aria-hidden="true"><use href="#crown"/></svg>PRIME GEEK</a>
+        <p>Arena gaming, boutique geek et club e-sport au même endroit. Ouvert 7 jours sur 7, de 14 h à 2 h.</p>
+      </div>
+      <nav class="foot-col" aria-label="Boutique">
+        <h2>Boutique</h2>
+        <ul>
+          <li><a href="/preview/prime-geek/boutique?univers=cartes">Cartes TCG</a></li>
+          <li><a href="/preview/prime-geek/boutique?univers=figurines">Figurines</a></li>
+          <li><a href="/preview/prime-geek/boutique?univers=mangas">Mangas &amp; BD</a></li>
+          <li><a href="/preview/prime-geek/boutique?univers=goodies">Goodies</a></li>
+          <li><a href="/preview/prime-geek/boutique?univers=jeux">Jeux de société</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Salle">
+        <h2>Salle</h2>
+        <ul>
+          <li><a href="/preview/prime-geek/reservations">Réserver un poste</a></li>
+          <li><a href="/preview/prime-geek#abonnements">Abonnements</a></li>
+          <li><a href="/preview/prime-geek#evenements">Événements</a></li>
+          <li><a href="/preview/prime-geek#club">Club E-Sport</a></li>
+          <li><a href="/preview/prime-geek#watch-party">Watch Party</a></li>
+        </ul>
+      </nav>
+      <section class="news">
+        <h2>Les sorties, les tournois,<br>rien d'autre.</h2>
+        <form data-soon="L'inscription à la newsletter arrive bientôt.">
+          <input type="email" name="email" placeholder="ton@email.fr" aria-label="Adresse e-mail" autocomplete="email" required>
+          <button aria-label="S'inscrire"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+        </form>
+        <p>Un e-mail par mois. Pas de spam, promis.</p>
+      </section>
+      <div class="foot-end">
+        <p>© 2026 Prime Geek · 12 rue des Joueurs, 32000 Auch<span class="d"> · Tous droits réservés</span></p>
+        <div class="legal">
+          <button type="button" data-soon="Page bientôt disponible.">Mentions légales</button>
+          <button type="button" data-soon="Page bientôt disponible.">CGV</button>
+          <button type="button" data-soon="Page bientôt disponible.">Confidentialité</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" role="status"></div>
+</body>
+</html>
