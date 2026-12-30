@@ -23,6 +23,22 @@ $$("form[data-soon]").forEach((form) =>
   }),
 );
 
+/* ---------- Thème clair / sombre (sombre par défaut) ---------- */
+/* Un script en ligne dans le <head> applique déjà le choix enregistré avant le premier affichage. */
+const root = document.documentElement;
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  $(".theme").setAttribute("aria-pressed", theme === "light");
+  $("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--bg").trim();
+}
+$(".theme").addEventListener("click", () => {
+  const theme = root.dataset.theme === "light" ? "dark" : "light";
+  localStorage.setItem("prime-geek-theme", theme);
+  setTheme(theme);
+});
+/* pageshow couvre aussi le retour arrière, où la page est restaurée telle quelle. */
+addEventListener("pageshow", () => setTheme(localStorage.getItem("prime-geek-theme") ?? "light"));
+
 /* ---------- Menu mobile ---------- */
 const burger = $(".burger");
 const links = $(".links");
