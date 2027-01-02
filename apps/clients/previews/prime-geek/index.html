@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prime Geek — Arena gaming, boutique geek et club e-sport à Auch</title>
   <meta name="description" content="30 postes gaming, une boutique de 480 références, des tournois et des watch parties à Auch. Ouvert 7j/7, de 14 h à 2 h.">
-  <meta name="theme-color" content="#060b14">
+  <meta name="theme-color" content="#f4f7fc">
+  <script>document.documentElement.dataset.theme = localStorage.getItem("prime-geek-theme") ?? "light";</script>
   <link rel="icon" href="/preview/prime-geek/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/preview/prime-geek/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/preview/prime-geek/assets/style.css">
@@ -24,6 +25,8 @@
     <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
     <symbol id="shopping-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol>
     <symbol id="stars" viewBox="0 0 130 24"><path transform="translate(0)" d="M12 1.8l3.05 6.35 6.95 0.72-5.18 4.6 1.5 6.86-6.32-3.43-6.32 3.43 1.5-6.86-5.18-4.6 6.95-0.72 3.05-6.35z"/><path transform="translate(26.5)" d="M12 1.8l3.05 6.35 6.95 0.72-5.18 4.6 1.5 6.86-6.32-3.43-6.32 3.43 1.5-6.86-5.18-4.6 6.95-0.72 3.05-6.35z"/><path transform="translate(53)" d="M12 1.8l3.05 6.35 6.95 0.72-5.18 4.6 1.5 6.86-6.32-3.43-6.32 3.43 1.5-6.86-5.18-4.6 6.95-0.72 3.05-6.35z"/><path transform="translate(79.5)" d="M12 1.8l3.05 6.35 6.95 0.72-5.18 4.6 1.5 6.86-6.32-3.43-6.32 3.43 1.5-6.86-5.18-4.6 6.95-0.72 3.05-6.35z"/><path transform="translate(106)" d="M12 1.8l3.05 6.35 6.95 0.72-5.18 4.6 1.5 6.86-6.32-3.43-6.32 3.43 1.5-6.86-5.18-4.6 6.95-0.72 3.05-6.35z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
   </svg>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <div class="topbar">
@@ -41,6 +44,7 @@
     <div class="actions">
       <a href="/preview/prime-geek/boutique#recherche" aria-label="Rechercher"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></a>
       <a class="cart" href="/preview/prime-geek/boutique" aria-label="Panier, 2 articles"><svg class="icon" aria-hidden="true"><use href="#shopping-bag"/></svg><span class="count">2</span></a>
+      <button class="theme" type="button" aria-label="Thème clair" aria-pressed="true"><svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg></button>
       <a class="btn btn-primary" href="/preview/prime-geek/reservations">Réserver <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
