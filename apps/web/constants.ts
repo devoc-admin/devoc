@@ -7,5 +7,30 @@ export const MAIL_DEVOC = "contact@dev-oc.fr";
 export const TEL_THIBAUT = "+33620239838";
 export const TEL_THIBAUT_FORMATTED = "06 20 23 98 38";
 export const TEL_CLEMENT = "+33658889701";
+
+export const CLEMENT = {
+  description:
+    "L'architecte de l'invisible. Il conçoit les fondations sur lesquelles reposent vos outils numériques. Avec toujours comme maîtres mots l'efficacité et la résilience.",
+  firstName: "Clément",
+  githubUrl: "https://github.com/cdubos-fr",
+  lastName: "Dubos",
+  linkedInUrl: "https://www.linkedin.com/in/clement-dubos-707747a5/",
+  siteUrl: "https://cdubos.fr/",
+  tel: TEL_CLEMENT,
+  title: "Infrastructure et services",
+};
+
+export const THIBAUT = {
+  description:
+    "L'interface entre vous et vos utilisateurs. Expert en développement web, conformité RGPD et accessibilité, il s'assure que vos interfaces restent modernes, conformes et durables.",
+  firstName: "Thibaut",
+  githubUrl: "https://github.com/thibautizard",
+  lastName: "Izard",
+  linkedInUrl: "https://www.linkedin.com/in/thibaut-izard/",
+  siteUrl: "https://frenchdev.me/posts",
+  tel: TEL_THIBAUT,
+  title: "Design & accessibilité",
+};
+
 // export const OPEN_CARCA_WINNER_URL =
 //   "https://www.carcassonne-agglo.fr/actualite/avec-clement-dubos-et-thibaut-izard-linformatique-sur-mesure/";

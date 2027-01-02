@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useMediaQuery } from "usehooks-ts";
 import { FadeUp } from "@/components/dev-oc/animations/fade-up";
+import { CLEMENT, THIBAUT } from "@/constants";
 import { cn } from "@/lib/utils";
 import { Portrait } from "./_components/portrait";
 import ClementPortrait from "./assets/clement-portrait-orange.jpeg";
@@ -25,8 +26,7 @@ function Container({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        // ↔️
-        "flex flex-col xl:grid xl:grid-cols-2",
+        "grid grid-cols-1 xl:grid-cols-2",
         "my-16 sm:my-24 md:my-36 lg:my-56 xl:my-72",
         "gap-y-16 md:gap-y-24 lg:gap-y-32 xl:gap-12 2xl:gap-18"
       )}
@@ -91,11 +91,14 @@ function PortraitClement() {
   return (
     <FadeMovePortrait dir="up">
       <Portrait
-        description="L'architecte de l'invisible. Il conçoit les fondations sur lesquelles reposent vos outils numériques. Avec toujours comme maîtres mots l'efficacité et la résilience."
-        key="clement"
-        name="Clément"
+        description={CLEMENT.description}
+        firstName={CLEMENT.firstName}
+        githubUrl={CLEMENT.githubUrl}
+        lastName={CLEMENT.lastName}
+        linkedInUrl={CLEMENT.linkedInUrl}
+        siteUrl={CLEMENT.siteUrl}
         src={ClementPortrait.src}
-        title="Infrastructure et services"
+        title={CLEMENT.title}
       />
     </FadeMovePortrait>
   );
@@ -105,11 +108,14 @@ function PortraitThibaut() {
   return (
     <FadeMovePortrait dir="down">
       <Portrait
-        description="L'interface entre vous et vos utilisateurs. Expert en développement web, conformité RGPD et accessibilité, il s'assure que vos interfaces restent modernes, conformes et durables."
-        key="thibaut"
-        name="Thibaut"
+        description={THIBAUT.description}
+        firstName={THIBAUT.firstName}
+        githubUrl={THIBAUT.githubUrl}
+        lastName={THIBAUT.lastName}
+        linkedInUrl={THIBAUT.linkedInUrl}
+        siteUrl={THIBAUT.siteUrl}
         src={ThibautPortrait.src}
-        title="Design & accessibilité"
+        title={THIBAUT.title}
       />
     </FadeMovePortrait>
   );
